@@ -17,7 +17,7 @@ Table of Content
 
 [Require Password to Unlock Screensaver](#require-password-to-unlock-screensaver)
 
-[Restrict sudo Configuration](#restrict-sudo-configuration)
+[Restrict  Configuration](#restrict-sudo-configuration)
 
 [Disable Unauthorized Administrative Access for Sessions Locked
 Through Screensaver](#disable-unauthorized-administrative-access-for-sessions-locked-through-screensaver)
@@ -175,15 +175,15 @@ Require Password to Unlock Screensaver
   --------------------------------------------------------------------------- -----------
   ---------------------------------------------------------------------------------------
 
-Restrict sudo Configuration
+Restrict  Configuration
 ---------------------------
 
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Open the sudo configuration file:                                                   Mandatory
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Open the  configuration file:                                                   Mandatory
                                                                                                                                                                              
-  sudo visudo                                                                                                                                                                
+   visudo                                                                                                                                                                
                                                                                                                                                                              
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Restrict sudo usage to one single command and to the authenticated terminal only:   
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Restrict  usage to one single command and to the authenticated terminal only:   
                                                                                                                                                                              
   Defaults timestamp\_timeout=0                                                                                                                                              
                                                                                                                                                                              
@@ -369,7 +369,7 @@ Set Strict Global umask
   -----------------------------------------------------------------------------------------------------------
   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)              Optional
                                                                                                    
-  sudo echo "umask 027" >> /etc/launchd.conf                                                 
+  `echo "umask 027" >> /etc/launchd.conf `                                                
                                                                                                    
   > ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)            
   >                                                                                                
@@ -383,7 +383,7 @@ Set Strict Home Directory Permissions
   ------------------------------------------------------------------------------------------------
   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)   Optional
                                                                                         
-  sudo chmod 700 /Users/&lt;*username>*                                              
+   `chmod 700 /Users/&lt;*username>*`                                              
   ------------------------------------------------------------------------------------- ----------
   ------------------------------------------------------------------------------------------------
 
@@ -436,7 +436,7 @@ Implement Hard Disk Encryption
                                                                                                                                                                      
   -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Alternatively AFP can be disabled using the command line interface:         
                                                                                                                                                                      
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png) sudo launchctl unload -w /System/Library/LaunchDaemons/AppleFileServer.plist   
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)  launchctl unload -w /System/Library/LaunchDaemons/AppleFileServer.plist   
                                                                                                                                                                      
   Disabled per default on OS X 10.8.                                                                                                                                 
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------ ----------
@@ -448,7 +448,7 @@ Disable File Transfer Protocol (FTP) daemon
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------
   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)                                                                    Optional
                                                                                                                                                          
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png) sudo launchctl unload -w /System/Library/LaunchDaemons/ftp.plist   
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)  launchctl unload -w /System/Library/LaunchDaemons/ftp.plist   
                                                                                                                                                          
   Disabled per default on OS X 10.8.                                                                                                                     
   ------------------------------------------------------------------------------------------------------------------------------------------------------ ----------
@@ -484,7 +484,7 @@ Disable Additional and Unnecessary Services
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Disable services which are not needed or required by other applications/services.   Mandatory
                                                                                                                                                                              
-  sudo launchctl unload -w *&lt;FullPathToPlistFile>*                                                                                                                     
+   `launchctl unload -w *<FullPathToPlistFile>*`                                                                                                                     
                                                                                                                                                                              
   -   Servicefiles (Plistfiles) are located in                                                                                                                               
                                                                                                                                                                              
@@ -552,7 +552,7 @@ Enable Network Time Synchronization via NTP
                                                                                                                    
   -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Restart the NTP daemon.   
                                                                                                                    
-  sudo launchctl load -w /System/Library/LaunchDaemons/org.ntp.ntpd.plist                                          
+   `launchctl load -w /System/Library/LaunchDaemons/org.ntp.ntpd.plist`                                          
   ---------------------------------------------------------------------------------------------------------------- -----------
   ----------------------------------------------------------------------------------------------------------------------------
 
@@ -669,7 +669,7 @@ Limit IPv6 to Local Subnet/Disable IPv6[^3]
                                                                                                                                                      
   -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Start a new audit trail using the adjusted configuration:   
                                                                                                                                                      
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png) sudo audit -n                                                  
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)  audit -n                                                  
                                                                                                                                                      
   As only new processes will be audited, the system must be restarted.                                                                               
   -------------------------------------------------------------------------------------------------------------------------------------------------- ----------
@@ -711,3 +711,4 @@ required.
     recommend to gather operational and security requirements for future
     deployments:\
     http://blog.ipspace.net/2013/05/the-dangers-of-ignoring-ipv6.html
+
