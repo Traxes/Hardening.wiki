@@ -117,7 +117,7 @@ Enable Single User Mode Authentication
 ---------------------------------------
 
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}Change *secure* to *insecure* in /etc/ttys   <span id="OLE_LINK1" class="anchor"><span id="OLE_LINK2" class="anchor"></span></span>Optional
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)Change *secure* to *insecure* in /etc/ttys   <span id="OLE_LINK1" class="anchor"><span id="OLE_LINK2" class="anchor"></span></span>Optional
                                                                                                                                       
   > If the root account is disabled, booting into single user mode is not possible.                                                   
   ----------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------
@@ -153,7 +153,7 @@ Set Screensaver Inactivity Interval
 ------------------------------------
 
   -----------------------------------------------------------------------------------------------------------------------------------------
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Set the inactivity interval to 5min.   Mandatory
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Set the inactivity interval to 5min.   Mandatory
                                                                                                                                 
   > defaults -currentHost write com.apple.screensaver idleTime -int 300                                                         
   ----------------------------------------------------------------------------------------------------------------------------- -----------
@@ -179,11 +179,11 @@ Restrict sudo Configuration
 ---------------------------
 
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Open the sudo configuration file:                                                   Mandatory
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Open the sudo configuration file:                                                   Mandatory
                                                                                                                                                                              
   sudo visudo                                                                                                                                                                
                                                                                                                                                                              
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Restrict sudo usage to one single command and to the authenticated terminal only:   
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Restrict sudo usage to one single command and to the authenticated terminal only:   
                                                                                                                                                                              
   Defaults timestamp\_timeout=0                                                                                                                                              
                                                                                                                                                                              
@@ -320,13 +320,13 @@ Enable Gatekeeper
                                                                                                                                                                                                                                                                                                                                                                                         
   -   Choose tab *General.*                                                                                                                                                                                                                                                                                                                                                             
                                                                                                                                                                                                                                                                                                                                                                                         
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}Set *Allow applications downloaded from* to *Mac App Store and identified Developers.*                                                                                                                                                                                                         
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)Set *Allow applications downloaded from* to *Mac App Store and identified Developers.*                                                                                                                                                                                                         
                                                                                                                                                                                                                                                                                                                                                                                         
   This will prevent unsigned application bundles from being executed. This does not cover applications/binaries that are not bundles. Unsigned application bundles from trusted sources can be executed by performing a right-click on the application bundle, choose *Open*, and confirm the warning dialog with Open. An exception for this bundle will be generated automatically.   
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ----------
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}Set EFI Password
+![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)Set EFI Password
 ---------------------------------------------------------------------------------------------------
 
   ----------------------------------------------------------------------------------------------------
@@ -343,7 +343,7 @@ Enable Gatekeeper
 Disable Core Dumps
 ------------------
 
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"} launchctl limit core 0   Optional
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png) launchctl limit core 0   Optional
   ------------------------------------------------------------------------------------------------------------ ----------
 
 Prevent Safari from Opening Known File Types
@@ -366,11 +366,11 @@ Set Strict Global umask
 -----------------------
 
   -----------------------------------------------------------------------------------------------------------
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}              Optional
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)              Optional
                                                                                                    
   sudo echo "umask 027" &gt;&gt; /etc/launchd.conf                                                 
                                                                                                    
-  > ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}            
+  > ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)            
   >                                                                                                
   > This might break the installation of additional software that relies on a less strict umask.   
   ------------------------------------------------------------------------------------------------ ----------
@@ -380,7 +380,7 @@ Set Strict Home Directory Permissions
 -------------------------------------
 
   ------------------------------------------------------------------------------------------------
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}   Optional
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)   Optional
                                                                                         
   sudo chmod 700 /Users/&lt;*username&gt;*                                              
   ------------------------------------------------------------------------------------- ----------
@@ -433,9 +433,9 @@ Implement Hard Disk Encryption
                                                                                                                                                                      
   -   Uncheck *Share files and folders using AFP.*                                                                                                                   
                                                                                                                                                                      
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Alternatively AFP can be disabled using the command line interface:         
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Alternatively AFP can be disabled using the command line interface:         
                                                                                                                                                                      
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"} sudo launchctl unload -w /System/Library/LaunchDaemons/AppleFileServer.plist   
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png) sudo launchctl unload -w /System/Library/LaunchDaemons/AppleFileServer.plist   
                                                                                                                                                                      
   Disabled per default on OS X 10.8.                                                                                                                                 
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------ ----------
@@ -445,9 +445,9 @@ Disable File Transfer Protocol (FTP) daemon
 -------------------------------------------
 
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}                                                                    Optional
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)                                                                    Optional
                                                                                                                                                          
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"} sudo launchctl unload -w /System/Library/LaunchDaemons/ftp.plist   
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png) sudo launchctl unload -w /System/Library/LaunchDaemons/ftp.plist   
                                                                                                                                                          
   Disabled per default on OS X 10.8.                                                                                                                     
   ------------------------------------------------------------------------------------------------------------------------------------------------------ ----------
@@ -471,7 +471,7 @@ Disable Printer Sharing
   ------------------------------------------------------------------------------------------------------------------------------
   -   Go to *System Preferences* → *Sharing.*                                                                         Optional
                                                                                                                       
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}Uncheck *Printer Sharing.*   
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)Uncheck *Printer Sharing.*   
                                                                                                                       
   > Disabled per default on OS X 10.8.                                                                                
   ------------------------------------------------------------------------------------------------------------------- ----------
@@ -481,7 +481,7 @@ Disable Additional and Unnecessary Services
 -------------------------------------------
 
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Disable services which are not needed or required by other applications/services.   Mandatory
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Disable services which are not needed or required by other applications/services.   Mandatory
                                                                                                                                                                              
   sudo launchctl unload -w *&lt;FullPathToPlistFile&gt;*                                                                                                                     
                                                                                                                                                                              
@@ -497,7 +497,7 @@ Disable Additional and Unnecessary Services
                                                                                                                                                                              
       -   /Users/*USERNAME*/Library/LaunchDaemons                                                                                                                            
                                                                                                                                                                              
-      -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}/Users/*USERNAME*/Library/LaunchAgents                                          
+      -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)/Users/*USERNAME*/Library/LaunchAgents                                          
                                                                                                                                                                              
   Before disabling a service it must be ensured that its functionality is not required by other                                                                              
                                                                                                                                                                              
@@ -549,7 +549,7 @@ Enable Network Time Synchronization via NTP
                                                                                                                    
   -   Configure the desired NTP server in /private/etc/ntp.conf through a corresponding server entry.              
                                                                                                                    
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Restart the NTP daemon.   
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Restart the NTP daemon.   
                                                                                                                    
   sudo launchctl load -w /System/Library/LaunchDaemons/org.ntp.ntpd.plist                                          
   ---------------------------------------------------------------------------------------------------------------- -----------
@@ -666,9 +666,9 @@ Limit IPv6 to Local Subnet/Disable IPv6[^3]
   >                                                                                                                                                  
   > member-clear-sflags-mask:has\_authenticated                                                                                                      
                                                                                                                                                      
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Start a new audit trail using the adjusted configuration:   
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Start a new audit trail using the adjusted configuration:   
                                                                                                                                                      
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"} sudo audit -n                                                  
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png) sudo audit -n                                                  
                                                                                                                                                      
   As only new processes will be audited, the system must be restarted.                                                                               
   -------------------------------------------------------------------------------------------------------------------------------------------------- ----------
