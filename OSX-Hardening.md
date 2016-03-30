@@ -196,54 +196,55 @@ Disable Unauthorized Administrative Access for Sessions Locked Through Screensav
 
   ---------------------------------------------------------------------------------------------
   -   In /etc/authorization edit the section system.login.screensaver as follows:   Mandatory
-                                                                                    
-  > &lt;key&gt;system.login.screensaver&lt;/key&gt;                                 
-  >                                                                                 
-  > &lt;dict&gt;                                                                    
-  >                                                                                 
-  > &lt;key&gt;class&lt;/key&gt;                                                    
-  >                                                                                 
-  > &lt;string&gt;rule&lt;/string&gt;                                               
-  >                                                                                 
-  > &lt;key&gt;comment&lt;/key&gt;                                                  
-  >                                                                                 
-  > &lt;string&gt;The owner can unlock the screensaver.&lt;/string&gt;              
-  >                                                                                 
-  > &lt;key&gt;rule&lt;/key&gt;                                                     
-  >                                                                                 
-  > &lt;string&gt;*authenticate-session-owner-or-group*&lt;/string&gt;              
-                                                                                    
+ ```                                                                                 
+  <key>system.login.screensaver</key>                                 
+                                                                                   
+  <dict>                                                                    
+                                                                                   
+  <key>class</key>                                                    
+                                                                                   
+  <string>rule</string>                                               
+                                                                                   
+  <key>comment</key>                                                  
+                                                                                   
+  <string>The owner can unlock the screensaver.</string>              
+                                                                                   
+  <key>rule</key>                                                     
+                                                                                   
+  <string>*authenticate-session-owner-or-group*</string> 
+```                                                                                              
   Go to the rules section and add the following element:                            
+```                                                                    
+ <key>authenticate-session-owner-or-group</key>                        
                                                                                     
-  &lt;key&gt;authenticate-session-owner-or-group&lt;/key&gt;                        
+ <dict>                                                                      
                                                                                     
-  &lt;dict&gt;                                                                      
+ <key>allow-root</key>                                                 
                                                                                     
-  &lt;key&gt;allow-root&lt;/key&gt;                                                 
+ <false/>                                                                    
                                                                                     
-  &lt;false/&gt;                                                                    
+ <key>class</key>                                                      
                                                                                     
-  &lt;key&gt;class&lt;/key&gt;                                                      
+ <string>user</string>                                                 
                                                                                     
-  &lt;string&gt;user&lt;/string&gt;                                                 
+ <key>comment</key>                                                    
                                                                                     
-  &lt;key&gt;comment&lt;/key&gt;                                                    
+ <string>*your comment*</string>                                       
                                                                                     
-  &lt;string&gt;*your comment*&lt;/string&gt;                                       
+ <key>group</key>                                                      
                                                                                     
-  &lt;key&gt;group&lt;/key&gt;                                                      
+ <string>*MAC-ADMIN-GROUP*</string>                                    
                                                                                     
-  &lt;string&gt;*MAC-ADMIN-GROUP*&lt;/string&gt;                                    
+ <key>session-owner</key>                                              
                                                                                     
-  &lt;key&gt;session-owner&lt;/key&gt;                                              
+ <true/>                                                                     
                                                                                     
-  &lt;true/&gt;                                                                     
+ <key>shared</key>                                                     
                                                                                     
-  &lt;key&gt;shared&lt;/key&gt;                                                     
+ <false/>                                                                    
                                                                                     
-  &lt;false/&gt;                                                                    
-                                                                                    
-  &lt;/dict&gt;                                                                     
+ </dict>   
+```                                                                  
   --------------------------------------------------------------------------------- -----------
   ---------------------------------------------------------------------------------------------
 
@@ -368,7 +369,7 @@ Set Strict Global umask
   -----------------------------------------------------------------------------------------------------------
   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)              Optional
                                                                                                    
-  sudo echo "umask 027" &gt;&gt; /etc/launchd.conf                                                 
+  sudo echo "umask 027" >> /etc/launchd.conf                                                 
                                                                                                    
   > ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)            
   >                                                                                                
@@ -382,7 +383,7 @@ Set Strict Home Directory Permissions
   ------------------------------------------------------------------------------------------------
   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)   Optional
                                                                                         
-  sudo chmod 700 /Users/&lt;*username&gt;*                                              
+  sudo chmod 700 /Users/&lt;*username>*                                              
   ------------------------------------------------------------------------------------- ----------
   ------------------------------------------------------------------------------------------------
 
@@ -483,7 +484,7 @@ Disable Additional and Unnecessary Services
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Disable services which are not needed or required by other applications/services.   Mandatory
                                                                                                                                                                              
-  sudo launchctl unload -w *&lt;FullPathToPlistFile&gt;*                                                                                                                     
+  sudo launchctl unload -w *&lt;FullPathToPlistFile>*                                                                                                                     
                                                                                                                                                                              
   -   Servicefiles (Plistfiles) are located in                                                                                                                               
                                                                                                                                                                              
