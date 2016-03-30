@@ -1,7 +1,4 @@
-![](media/image1.emf){width="4.248031496062992in"
-height="1.6181102362204725in"}
-
-Table of Content {#table-of-content .ListParagraph .berschriftInhalt-ERNW}
+Table of Content 
 ================
 
 [Introduction](#introduction)
@@ -43,9 +40,9 @@ Through Screensaver](#disable-unauthorized-administrative-access-for-sessions-lo
 
 [Prevent Safari from Opening Known File Types](#prevent-safari-from-opening-known-file-types)
 
-[3.9 Set Strict Global umask 8](#set-strict-global-umask)
+[Set Strict Global umask](#set-strict-global-umask)
 
-[3.10 Set Strict Home Directory Permissions](#set-strict-home-directory-permissions)
+[Set Strict Home Directory Permissions](#set-strict-home-directory-permissions)
 
 [Enable Secure Erase of Deleted Files in Trash](#_Toc363064718)
 
@@ -156,7 +153,7 @@ Set Screensaver Inactivity Interval
 ------------------------------------
 
   -----------------------------------------------------------------------------------------------------------------------------------------
-  -   ![](media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Set the inactivity interval to 5min.   Mandatory
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Set the inactivity interval to 5min.   Mandatory
                                                                                                                                 
   > defaults -currentHost write com.apple.screensaver idleTime -int 300                                                         
   ----------------------------------------------------------------------------------------------------------------------------- -----------
@@ -182,11 +179,11 @@ Restrict sudo Configuration
 ---------------------------
 
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   ![](media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Open the sudo configuration file:                                                   Mandatory
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Open the sudo configuration file:                                                   Mandatory
                                                                                                                                                                              
   sudo visudo                                                                                                                                                                
                                                                                                                                                                              
-  -   ![](media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Restrict sudo usage to one single command and to the authenticated terminal only:   
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Restrict sudo usage to one single command and to the authenticated terminal only:   
                                                                                                                                                                              
   Defaults timestamp\_timeout=0                                                                                                                                              
                                                                                                                                                                              
@@ -346,7 +343,7 @@ Enable Gatekeeper
 Disable Core Dumps
 ------------------
 
-  ![](media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"} launchctl limit core 0   Optional
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"} launchctl limit core 0   Optional
   ------------------------------------------------------------------------------------------------------------ ----------
 
 Prevent Safari from Opening Known File Types
@@ -369,7 +366,7 @@ Set Strict Global umask
 -----------------------
 
   -----------------------------------------------------------------------------------------------------------
-  ![](media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}              Optional
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}              Optional
                                                                                                    
   sudo echo "umask 027" &gt;&gt; /etc/launchd.conf                                                 
                                                                                                    
@@ -383,7 +380,7 @@ Set Strict Home Directory Permissions
 -------------------------------------
 
   ------------------------------------------------------------------------------------------------
-  ![](media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}   Optional
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}   Optional
                                                                                         
   sudo chmod 700 /Users/&lt;*username&gt;*                                              
   ------------------------------------------------------------------------------------- ----------
@@ -436,7 +433,7 @@ Implement Hard Disk Encryption
                                                                                                                                                                      
   -   Uncheck *Share files and folders using AFP.*                                                                                                                   
                                                                                                                                                                      
-  -   ![](media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Alternatively AFP can be disabled using the command line interface:         
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Alternatively AFP can be disabled using the command line interface:         
                                                                                                                                                                      
   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"} sudo launchctl unload -w /System/Library/LaunchDaemons/AppleFileServer.plist   
                                                                                                                                                                      
@@ -448,7 +445,7 @@ Disable File Transfer Protocol (FTP) daemon
 -------------------------------------------
 
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------
-  ![](media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}                                                                    Optional
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}                                                                    Optional
                                                                                                                                                          
   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"} sudo launchctl unload -w /System/Library/LaunchDaemons/ftp.plist   
                                                                                                                                                          
@@ -484,7 +481,7 @@ Disable Additional and Unnecessary Services
 -------------------------------------------
 
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   ![](media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Disable services which are not needed or required by other applications/services.   Mandatory
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Disable services which are not needed or required by other applications/services.   Mandatory
                                                                                                                                                                              
   sudo launchctl unload -w *&lt;FullPathToPlistFile&gt;*                                                                                                                     
                                                                                                                                                                              
@@ -552,7 +549,7 @@ Enable Network Time Synchronization via NTP
                                                                                                                    
   -   Configure the desired NTP server in /private/etc/ntp.conf through a corresponding server entry.              
                                                                                                                    
-  -   ![](media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Restart the NTP daemon.   
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Restart the NTP daemon.   
                                                                                                                    
   sudo launchctl load -w /System/Library/LaunchDaemons/org.ntp.ntpd.plist                                          
   ---------------------------------------------------------------------------------------------------------------- -----------
@@ -669,7 +666,7 @@ Limit IPv6 to Local Subnet/Disable IPv6[^3]
   >                                                                                                                                                  
   > member-clear-sflags-mask:has\_authenticated                                                                                                      
                                                                                                                                                      
-  -   ![](media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Start a new audit trail using the adjusted configuration:   
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Start a new audit trail using the adjusted configuration:   
                                                                                                                                                      
   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"} sudo audit -n                                                  
                                                                                                                                                      
