@@ -102,7 +102,7 @@ once the setting is applied.
     ==============
 
 2.  Disable Auto-login
-    ------------------
+  ------------------
 
   ----------------------------------------------------------------------------------------
   -   Go to *Security and Privacy* settings in the *System Preferences* menu   Mandatory
@@ -117,7 +117,7 @@ Enable Single User Mode Authentication
 ---------------------------------------
 
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)Change *secure* to *insecure* in /etc/ttys   <span id="OLE_LINK1" class="anchor"><span id="OLE_LINK2" class="anchor"></span></span>Optional
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)Change *secure* to *insecure* in /etc/ttys
                                                                                                                                       
   > If the root account is disabled, booting into single user mode is not possible.                                                   
   ----------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------
@@ -681,23 +681,22 @@ The following table lists service files and the corresponding
 functionality that should be disabled/must not be enabled unless
 required.
 
-  **Filename**                                   **Functionality**
-  ---------------------------------------------- -----------------------
-  com.apple.AppleFileServer.plist                AFP
-  ftp.plist                                      FTP
-  smbd.plist                                     SMB
-  org.apache.httpd.plist                         HTTP Server
-  eppc.plist                                     Remote Apple Events
-  com.apple.xgridagentd.plist                    Xgrid
-  com.apple.xgridcontrollerd.plist               Xgrid
-  com.apple.InternetSharing.plist                Internet Sharing
-  com.apple.dashboard.advisory.fetch.plist       Dashboard Auto-Update
-  com.apple.UserNotificationCenter.plist         User notifications
-  com.apple.RemoteDesktop.PrivilegeProxy.plist   ARD
-  com.apple.RemoteDesktop.plist                  ARD
-  com.apple.IIDCAssistant.plist                  iSight
-  com.apple.blued.plist                          Bluetooth
-  com.apple.RemoteUI.plist                       Remote Control
+| **Filename**  | **Functionality** |
+| ------------- |:-------------:|
+|  ftp.plist    | FTP           |
+| smbd.plist    | SMB|
+|  org.apache.httpd.plist| HTTP Server|
+| eppc.plist                  |                   Remote Apple Events|
+| com.apple.xgridagentd.plist    |                Xgrid|
+| com.apple.xgridcontrollerd.plist|               Xgrid|
+| com.apple.InternetSharing.plist |               Iternet Sharing|
+| com.apple.dashboard.advisory.fetch.plist  |     Dashboard Auto-Update|
+| com.apple.UserNotificationCenter.plist      |   User notifications|
+| com.apple.RemoteDesktop.PrivilegeProxy.plist|   ARD|
+| com.apple.RemoteDesktop.plist               |   ARD|
+| com.apple.IIDCAssistant.plist                |  iSight|
+| com.apple.blued.plist                         | Bluetooth|
+| com.apple.RemoteUI.plist                      | Remote Control|
 
 [^1]: In combination with the previous line, this option does not have
     any effect, yet we recommended it in case timestamp\_timeout will be
