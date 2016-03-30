@@ -117,7 +117,7 @@ Enable Single User Mode Authentication
 ---------------------------------------
 
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)Change *secure* to *insecure* in /etc/ttys   
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)Change *secure* to *insecure* in /etc/ttys   <span id="OLE_LINK1" class="anchor"><span id="OLE_LINK2" class="anchor"></span></span>Optional
                                                                                                                                       
   > If the root account is disabled, booting into single user mode is not possible.                                                   
   ----------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------
