@@ -120,7 +120,7 @@ Enable Single User Mode Authentication
 ---------------------------------------
 
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   ![](media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}Change *secure* to *insecure* in /etc/ttys   <span id="OLE_LINK1" class="anchor"><span id="OLE_LINK2" class="anchor"></span></span>Optional
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}Change *secure* to *insecure* in /etc/ttys   <span id="OLE_LINK1" class="anchor"><span id="OLE_LINK2" class="anchor"></span></span>Optional
                                                                                                                                       
   > If the root account is disabled, booting into single user mode is not possible.                                                   
   ----------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------
@@ -323,13 +323,13 @@ Enable Gatekeeper
                                                                                                                                                                                                                                                                                                                                                                                         
   -   Choose tab *General.*                                                                                                                                                                                                                                                                                                                                                             
                                                                                                                                                                                                                                                                                                                                                                                         
-  -   ![](media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}Set *Allow applications downloaded from* to *Mac App Store and identified Developers.*                                                                                                                                                                                                         
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}Set *Allow applications downloaded from* to *Mac App Store and identified Developers.*                                                                                                                                                                                                         
                                                                                                                                                                                                                                                                                                                                                                                         
   This will prevent unsigned application bundles from being executed. This does not cover applications/binaries that are not bundles. Unsigned application bundles from trusted sources can be executed by performing a right-click on the application bundle, choose *Open*, and confirm the warning dialog with Open. An exception for this bundle will be generated automatically.   
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ----------
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-![](media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}Set EFI Password
+![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}Set EFI Password
 ---------------------------------------------------------------------------------------------------
 
   ----------------------------------------------------------------------------------------------------
@@ -373,7 +373,7 @@ Set Strict Global umask
                                                                                                    
   sudo echo "umask 027" &gt;&gt; /etc/launchd.conf                                                 
                                                                                                    
-  > ![](media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}            
+  > ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}            
   >                                                                                                
   > This might break the installation of additional software that relies on a less strict umask.   
   ------------------------------------------------------------------------------------------------ ----------
@@ -438,7 +438,7 @@ Implement Hard Disk Encryption
                                                                                                                                                                      
   -   ![](media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Alternatively AFP can be disabled using the command line interface:         
                                                                                                                                                                      
-  ![](media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"} sudo launchctl unload -w /System/Library/LaunchDaemons/AppleFileServer.plist   
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"} sudo launchctl unload -w /System/Library/LaunchDaemons/AppleFileServer.plist   
                                                                                                                                                                      
   Disabled per default on OS X 10.8.                                                                                                                                 
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------ ----------
@@ -450,7 +450,7 @@ Disable File Transfer Protocol (FTP) daemon
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------
   ![](media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}                                                                    Optional
                                                                                                                                                          
-  ![](media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"} sudo launchctl unload -w /System/Library/LaunchDaemons/ftp.plist   
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"} sudo launchctl unload -w /System/Library/LaunchDaemons/ftp.plist   
                                                                                                                                                          
   Disabled per default on OS X 10.8.                                                                                                                     
   ------------------------------------------------------------------------------------------------------------------------------------------------------ ----------
@@ -474,7 +474,7 @@ Disable Printer Sharing
   ------------------------------------------------------------------------------------------------------------------------------
   -   Go to *System Preferences* → *Sharing.*                                                                         Optional
                                                                                                                       
-  -   ![](media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}Uncheck *Printer Sharing.*   
+  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}Uncheck *Printer Sharing.*   
                                                                                                                       
   > Disabled per default on OS X 10.8.                                                                                
   ------------------------------------------------------------------------------------------------------------------- ----------
@@ -500,7 +500,7 @@ Disable Additional and Unnecessary Services
                                                                                                                                                                              
       -   /Users/*USERNAME*/Library/LaunchDaemons                                                                                                                            
                                                                                                                                                                              
-      -   ![](media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}/Users/*USERNAME*/Library/LaunchAgents                                          
+      -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"}/Users/*USERNAME*/Library/LaunchAgents                                          
                                                                                                                                                                              
   Before disabling a service it must be ensured that its functionality is not required by other                                                                              
                                                                                                                                                                              
@@ -671,7 +671,7 @@ Limit IPv6 to Local Subnet/Disable IPv6[^3]
                                                                                                                                                      
   -   ![](media/image4.png){width="0.22916666666666666in" height="0.22916666666666666in"}Start a new audit trail using the adjusted configuration:   
                                                                                                                                                      
-  ![](media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"} sudo audit -n                                                  
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png){width="0.19444444444444445in" height="0.19444444444444445in"} sudo audit -n                                                  
                                                                                                                                                      
   As only new processes will be audited, the system must be restarted.                                                                               
   -------------------------------------------------------------------------------------------------------------------------------------------------- ----------
