@@ -344,7 +344,7 @@ Enable Gatekeeper
 Disable Core Dumps
 ------------------
 
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png) launchctl limit core 0   Optional
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png) `launchctl limit core 0`   Optional
   ------------------------------------------------------------------------------------------------------------ ----------
 
 Prevent Safari from Opening Known File Types
@@ -436,7 +436,7 @@ Implement Hard Disk Encryption
                                                                                                                                                                      
   -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Alternatively AFP can be disabled using the command line interface:         
                                                                                                                                                                      
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)  launchctl unload -w /System/Library/LaunchDaemons/AppleFileServer.plist   
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)  `launchctl unload -w /System/Library/LaunchDaemons/AppleFileServer.plist`   
                                                                                                                                                                      
   Disabled per default on OS X 10.8.                                                                                                                                 
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------ ----------
@@ -448,7 +448,7 @@ Disable File Transfer Protocol (FTP) daemon
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------
   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)                                                                    Optional
                                                                                                                                                          
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)  launchctl unload -w /System/Library/LaunchDaemons/ftp.plist   
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)  `launchctl unload -w /System/Library/LaunchDaemons/ftp.plist`   
                                                                                                                                                          
   Disabled per default on OS X 10.8.                                                                                                                     
   ------------------------------------------------------------------------------------------------------------------------------------------------------ ----------
@@ -669,7 +669,7 @@ Limit IPv6 to Local Subnet/Disable IPv6[^3]
                                                                                                                                                      
   -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Start a new audit trail using the adjusted configuration:   
                                                                                                                                                      
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)  audit -n                                                  
+  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)  `audit -n`                                                  
                                                                                                                                                      
   As only new processes will be audited, the system must be restarted.                                                                               
   -------------------------------------------------------------------------------------------------------------------------------------------------- ----------
@@ -711,4 +711,3 @@ required.
     recommend to gather operational and security requirements for future
     deployments:\
     http://blog.ipspace.net/2013/05/the-dangers-of-ignoring-ipv6.html
-
