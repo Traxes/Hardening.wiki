@@ -115,6 +115,7 @@ Enable Single User Mode Authentication
                                                                                                                                       
   > If the root account is disabled, booting into single user mode is not possible.                                                   
 
+---
 
 Require Username and Password for Login 
 -----------------------------------------
@@ -122,8 +123,9 @@ Require Username and Password for Login
   -   Go to *Users & Groups* settings in the *System Preferences* menu.
                                                                           
   -   At *Display login window as* select *Name and password*. 
-                                                                               
-  -----------------------------------------------------------------------------------
+                                                           
+                    
+-----------------------------------------------------------------------------------
 
 Disable Password Hints 
 ----------------------
@@ -133,8 +135,9 @@ Disable Password Hints
   -   Choose *Login options.*                                             
                                                                           
   -   Uncheck *Show password hints.*             
+
                                                                                            
-  -----------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------
 
 Set Screensaver Inactivity Interval
 ------------------------------------
