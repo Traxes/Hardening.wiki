@@ -101,7 +101,7 @@ once the setting is applied.
 Authentication
 ==============
 
-Disable Auto-login  - Mandatory
+Disable Auto-login
 ------------------
   ------------------
   -   Go to *Security and Privacy* settings in the *System Preferences* menu
@@ -109,14 +109,14 @@ Disable Auto-login  - Mandatory
   -   Check *Disable automatic login*                                                                                                                    
   ----------------------------------------------------------------------------------------
 
-Enable Single User Mode Authentication - Optional
+Enable Single User Mode Authentication
 -------------------------------------------------------------------------------------------------
   -   Change *secure* to *insecure* in /etc/ttys
                                                                                                                                       
   > If the root account is disabled, booting into single user mode is not possible.                                                   
 
 
-Require Username *and* Password for Login  - Mandatory
+Require Username *and* Password for Login 
 -----------------------------------------
   -----------------------------------------------------------------------------------
   -   Go to *Users & Groups* settings in the *System Preferences* menu.
@@ -124,7 +124,7 @@ Require Username *and* Password for Login  - Mandatory
   -   At *Display login window as* select *Name and password*.                                                                                
   -----------------------------------------------------------------------------------
 
-Disable Password Hints  - Mandatory
+Disable Password Hints 
 ----------------------
   -----------------------------------------------------------------------------------
   -   Go to *Users & Groups* settings in the *System Preferences* menu.
@@ -134,7 +134,7 @@ Disable Password Hints  - Mandatory
   -   Uncheck *Show password hints.*                                                                                                        
   -----------------------------------------------------------------------------------
 
-Set Screensaver Inactivity Interval - Mandatory
+Set Screensaver Inactivity Interval
 ------------------------------------
   -----------------------------------------------------------------------------------------------------------------------------------------
   -   Set the inactivity interval to 5min.
@@ -143,7 +143,7 @@ Set Screensaver Inactivity Interval - Mandatory
 
   -----------------------------------------------------------------------------------------------------------------------------------------
 
-Require Password to Unlock Screensaver - Mandatory
+Require Password to Unlock Screensaver
 --------------------------------------
   ---------------------------------------------------------------------------------------
   -   Go to *Security & Privacy* settings in the *System Preferences* menu.
@@ -155,7 +155,7 @@ Require Password to Unlock Screensaver - Mandatory
   -   Set duration to *immediately.*                                          
   ---------------------------------------------------------------------------------------
 
-Restrict  Configuration - Mandatory
+Restrict  Configuration
 ---------------------------
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   -   Open the  configuration file:
@@ -170,7 +170,7 @@ Restrict  Configuration - Mandatory
 
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Disable Unauthorized Administrative Access for Sessions Locked Through Screensaver - Mandatory
+Disable Unauthorized Administrative Access for Sessions Locked Through Screensaver
 ----------------------------------------------------------------------------------
 
   ---------------------------------------------------------------------------------------------
@@ -205,7 +205,7 @@ Disable Unauthorized Administrative Access for Sessions Locked Through Screensav
 
 System Security
 ===============
-Automativally Lock Login Keychain - Mandatory
+Automativally Lock Login Keychain
 ---------------------------------
   --------------------------------------------------------------------------
   -   Open *Keychain Acces* and select the *login* keychain.
@@ -218,7 +218,7 @@ Automativally Lock Login Keychain - Mandatory
                                                                  
   --------------------------------------------------------------------------
 
-Change Initial Password for Login Keychain - Mandatory
+Change Initial Password for Login Keychain
 ------------------------------------------
 
   -------------------------------------------------------------------------
@@ -230,7 +230,7 @@ Change Initial Password for Login Keychain - Mandatory
                                                                 
   -------------------------------------------------------------------------
 
-Enable Automatic Updates - Mandatory
+Enable Automatic Updates
 ------------------------
 
   ------------------------------------------------------------------------------
@@ -246,7 +246,7 @@ Enable Automatic Updates - Mandatory
                                                                      
   ------------------------------------------------------------------------------
 
-Disable Guest Access - Mandatory
+Disable Guest Access
 --------------------
 
   -----------------------------------------------------------------------------------
@@ -258,7 +258,7 @@ Disable Guest Access - Mandatory
                                                                           
   -----------------------------------------------------------------------------------
 
-Enable Gatekeeper - Optional
+Enable Gatekeeper
 -----------------
 
   -----------------------------------------------------------------------------------------------------------------------------------
@@ -272,7 +272,7 @@ Enable Gatekeeper - Optional
 
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Set EFI Password - Mandatory
+Set EFI Password
 ---------------------------------------------------------------------------------------------------
   ----------------------------------------------------------------------------------------------------
   Prevent unauthorized access to the EFI of the system by setting a firmware password. 
@@ -284,13 +284,13 @@ Set EFI Password - Mandatory
 
   ----------------------------------------------------------------------------------------------------
 
-Disable Core Dumps - Optional
+Disable Core Dumps
 ------------------
   ------------------------------------------------------------------------------------------------------------ ----------
 `launchctl limit core 0`
   ------------------------------------------------------------------------------------------------------------ ----------
 
-Prevent Safari from Opening Known File Types - Mandatory
+Prevent Safari from Opening Known File Types
 --------------------------------------------
 
   --------------------------------------------------------------
@@ -305,7 +305,7 @@ Prevent Safari from Opening Known File Types - Mandatory
                                                      
   --------------------------------------------------------------
 
-Set Strict Global umask - Optional
+Set Strict Global umask
 -----------------------
 
   -----------------------------------------------------------------------------------------------------------
@@ -316,7 +316,7 @@ Set Strict Global umask - Optional
 
   -----------------------------------------------------------------------------------------------------------
 
-Set Strict Home Directory Permissions - Optional
+Set Strict Home Directory Permissions
 -------------------------------------
 
   ------------------------------------------------------------------------------------------------                                                                                      
@@ -324,7 +324,7 @@ Set Strict Home Directory Permissions - Optional
   ------------------------------------------------------------------------------------- ----------
   ------------------------------------------------------------------------------------------------
 
-Enable Secure Erase of Deleted Files in Trash - Mandatory
+Enable Secure Erase of Deleted Files in Trash
 ----------------------------------------------------------------------------------------------
 
   --------------------------------------------------
@@ -339,7 +339,7 @@ Enable Secure Erase of Deleted Files in Trash - Mandatory
                                          
   --------------------------------------------------
 
-Implement Hard Disk Encryption - Optional
+Implement Hard Disk Encryption
 ------------------------------
 
   -------------------------------------------------------------
@@ -358,7 +358,7 @@ Implement Hard Disk Encryption - Optional
 Network Security
 ================
 
-Disable Apple File Protocol (AFP) - Optional
+Disable Apple File Protocol (AFP)
 ---------------------------------
 
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -378,7 +378,7 @@ Disable Apple File Protocol (AFP) - Optional
                                                                                                                         
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Disable File Transfer Protocol (FTP) daemon - Optional
+Disable File Transfer Protocol (FTP) daemon
 -------------------------------------------
 
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -389,7 +389,7 @@ Disable File Transfer Protocol (FTP) daemon - Optional
 
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Disable File Sharing - Optional
+Disable File Sharing
 --------------------
 
   --------------------------------------------------------
@@ -400,7 +400,7 @@ Disable File Sharing - Optional
                                                 
   --------------------------------------------------------
 
-Disable Printer Sharing - Optional
+Disable Printer Sharing
 -----------------------
 
   ------------------------------------------------------------------------------------------------------------------------------
@@ -412,7 +412,7 @@ Disable Printer Sharing - Optional
                                                                                
   ------------------------------------------------------------------------------------------------------------------------------
 
-Disable Additional and Unnecessary Services - Mandatory
+Disable Additional and Unnecessary Services
 -------------------------------------------
 
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -439,7 +439,7 @@ Disable Additional and Unnecessary Services - Mandatory
   software components or services.                                                                                                                                           
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Set Hardened TCP/IP Kernel Parameters - Mandatory
+Set Hardened TCP/IP Kernel Parameters
 -------------------------------------
 
   ------------------------------------------------------------------------------
@@ -475,7 +475,7 @@ Set Hardened TCP/IP Kernel Parameters - Mandatory
 
   ------------------------------------------------------------------------------
 
-Enable Network Time Synchronization via NTP - Mandatory
+Enable Network Time Synchronization via NTP
 -------------------------------------------
 
   ----------------------------------------------------------------------------------------------------------------------------
@@ -489,7 +489,7 @@ Enable Network Time Synchronization via NTP - Mandatory
 
   ----------------------------------------------------------------------------------------------------------------------------
 
-Disable Bluetooth - Optional
+Disable Bluetooth
 -----------------
 
   -------------------------------------------------------------------------
@@ -498,7 +498,7 @@ Disable Bluetooth - Optional
 
   -------------------------------------------------------------------------
 
-Disable Location Services  - Mandatory
+Disable Location Services 
 -------------------------
 
   ----------------------------------------------------------------------------------------------------------------------------------
@@ -512,7 +512,7 @@ Disable Location Services  - Mandatory
   ---------------------------------------------------------------------------------------------------------------------- -----------
   ----------------------------------------------------------------------------------------------------------------------------------
 
-Enable Firewall - Mandatory
+Enable Firewall
 ---------------
 
   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -532,7 +532,7 @@ Enable Firewall - Mandatory
                                                                                                                                                                                                                    
   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Disable Wake-on-LAN - Mandatory
+Disable Wake-on-LAN
 -------------------
 
   -------------------------------------------------------------
@@ -544,7 +544,7 @@ Disable Wake-on-LAN - Mandatory
                                                     
   -------------------------------------------------------------
 
-Limit IPv6 to Local Subnet/Disable IPv6[^3] - Optional
+Limit IPv6 to Local Subnet/Disable IPv6[^3]
 -------------------------------------------
 
   -------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -566,7 +566,7 @@ Limit IPv6 to Local Subnet/Disable IPv6[^3] - Optional
 Logging & Monitoring
 ====================
 
-Enable BSM Audit - Optional
+Enable BSM Audit
 ----------------
 
   -------------------------------------------------------------------------------------------------------------------------------------------------------------
