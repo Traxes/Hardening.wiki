@@ -9,7 +9,7 @@ Table of Content
 
 [Enable Single User Mode Authentication](#enable-single-user-mode-authentication)
 
-[Require Username and Password for Login](#require-username-and-password-for-login)
+[Require Username *and* Password for Login](#require-username-and-password-for-login)
 
 [Disable Password Hints](#disable-password-hints)
 
