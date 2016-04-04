@@ -173,7 +173,7 @@ once the setting is applied.
                                                                                                                                                                              
   > Defaults timestamp\_timeout=0                                                                                                                                              
                                                                                                                                                                              
-  > Defaults tty\_tickets[^1]                                                                                                                                                  
+  > Defaults tty\_tickets<sup>[1](#my1)</sup>                                                                                                                                                  
 
 -----------------------------------------------------------------------
 
@@ -599,7 +599,7 @@ required.
 | com.apple.blued.plist                         | Bluetooth|
 | com.apple.RemoteUI.plist                      | Remote Control|
 
-[^1]: In combination with the previous line, this option does not have
+<a name="1">1</a>: In combination with the previous line, this option does not have
     any effect, yet we recommended it in case timestamp\_timeout will be
     changed.
 
