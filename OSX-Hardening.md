@@ -603,11 +603,11 @@ required.
     any effect, yet we recommended it in case timestamp\_timeout will be
     changed.
 
-<a name="2">1</a>: This setting only enables automatic updates for the system and
+<a name="2">2</a>: This setting only enables automatic updates for the system and
     system software. Updates for 3rd party software must be installed
     manually/in another way.
 
-<a name="3">1</a>: While IPv6 is not in use in many environments yet, we basically
+<a name="3">3</a>: While IPv6 is not in use in many environments yet, we basically
     recommend to gather operational and security requirements for future
     deployments:\
     http://blog.ipspace.net/2013/05/the-dangers-of-ignoring-ipv6.html
