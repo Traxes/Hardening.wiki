@@ -321,7 +321,6 @@ once the setting is applied.
 
   ------------------------------------------------------------------------------------------------                                                                                      
    `chmod 700 /Users/<username>`                                              
-
   ------------------------------------------------------------------------------------------------
 
 ##Enable Secure Erase of Deleted Files in Trash
@@ -334,7 +333,6 @@ once the setting is applied.
   -   Click *Advanced….*                 
                                          
   -   Check *Empty Trash securely.*      
-                                         
                                          
   --------------------------------------------------
 
