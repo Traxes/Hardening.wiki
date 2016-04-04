@@ -272,15 +272,14 @@ Enable Gatekeeper - Optional
 
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Set EFI Password
+Set EFI Password - Mandatory
 ---------------------------------------------------------------------------------------------------
   ----------------------------------------------------------------------------------------------------
-  Prevent unauthorized access to the EFI of the system by setting a firmware password.   Mandatory
+  Prevent unauthorized access to the EFI of the system by setting a firmware password. 
                                                                                            
   -   Use the Firmware Password Utility to set a firmware password.                        
                                                                                            
-  > This will require the password to be entered when booting into Single User, Verbose    
-  >                                                                                        
+  > This will require the password to be entered when booting into Single User, Verbose                                                                                         
   > or Target Disk mode as well as booting into the recovery mode (command-r).             
 
   ----------------------------------------------------------------------------------------------------
@@ -291,11 +290,11 @@ Disable Core Dumps - Optional
 `launchctl limit core 0`
   ------------------------------------------------------------------------------------------------------------ ----------
 
-Prevent Safari from Opening Known File Types
+Prevent Safari from Opening Known File Types - Mandatory
 --------------------------------------------
 
   --------------------------------------------------------------
-  -   Launch the *Safari* browser application.       Mandatory
+  -   Launch the *Safari* browser application.  
                                                      
   -   Choose *Preferences.*                          
                                                      
@@ -325,11 +324,11 @@ Set Strict Home Directory Permissions - Optional
   ------------------------------------------------------------------------------------- ----------
   ------------------------------------------------------------------------------------------------
 
-Enable Secure Erase of Deleted Files in Trash
+Enable Secure Erase of Deleted Files in Trash - Mandatory
 ----------------------------------------------------------------------------------------------
 
   --------------------------------------------------
-  -   Launch the *Finder* application.   Mandatory
+  -   Launch the *Finder* application. 
                                          
   -   Choose *Preferences.*              
                                          
@@ -340,11 +339,11 @@ Enable Secure Erase of Deleted Files in Trash
                                          
   --------------------------------------------------
 
-Implement Hard Disk Encryption
+Implement Hard Disk Encryption - Optional
 ------------------------------
 
   -------------------------------------------------------------
-  -   Launch the *System preferences* application.   Optional
+  -   Launch the *System preferences* application. 
                                                      
   -   Choose *Security & Privacy.*                   
                                                      
@@ -359,11 +358,11 @@ Implement Hard Disk Encryption
 Network Security
 ================
 
-Disable Apple File Protocol (AFP)
+Disable Apple File Protocol (AFP) - Optional
 ---------------------------------
 
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   Go to *System Preferences* → *Sharing.*                                                                                                                        Optional
+  -   Go to *System Preferences* → *Sharing.*                                                                                                                        
                                                                                                                                                                      
   -   Select *File Sharing.*                                                                                                                                         
                                                                                                                                                                      
@@ -390,11 +389,11 @@ Disable File Transfer Protocol (FTP) daemon - Optional
 
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Disable File Sharing
+Disable File Sharing - Optional
 --------------------
 
   --------------------------------------------------------
-  -   Go to *System Preferences* → *Sharing.*   Optional
+  -   Go to *System Preferences* → *Sharing.* 
                                                 
   -   Uncheck *File Sharing.*                   
                                                 
@@ -413,11 +412,11 @@ Disable Printer Sharing - Optional
                                                                                
   ------------------------------------------------------------------------------------------------------------------------------
 
-Disable Additional and Unnecessary Services
+Disable Additional and Unnecessary Services - Mandatory
 -------------------------------------------
 
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   Disable services which are not needed or required by other applications/services.   Mandatory
+  -   Disable services which are not needed or required by other applications/services.
                                                                                                                                                                              
    `launchctl unload -w <FullPathToPlistFile>`                                                                                                                     
                                                                                                                                                                              
@@ -440,11 +439,11 @@ Disable Additional and Unnecessary Services
   software components or services.                                                                                                                                           
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Set Hardened TCP/IP Kernel Parameters
+Set Hardened TCP/IP Kernel Parameters - Mandatory
 -------------------------------------
 
   ------------------------------------------------------------------------------
-  -   Set kernel parameters in /etc/sysctl.conf:                     Mandatory
+  -   Set kernel parameters in /etc/sysctl.conf:                   
                                                                      
       -   net.inet.ip.fw.verbose = 1                                 
                                                                      
@@ -476,11 +475,11 @@ Set Hardened TCP/IP Kernel Parameters
 
   ------------------------------------------------------------------------------
 
-Enable Network Time Synchronization via NTP
+Enable Network Time Synchronization via NTP - Mandatory
 -------------------------------------------
 
   ----------------------------------------------------------------------------------------------------------------------------
-  -   Edit /private/etc/hostconfig and change TIMESYNC to YES.                                                     Mandatory
+  -   Edit /private/etc/hostconfig and change TIMESYNC to YES.                                                  
                                                                                                                    
   -   Configure the desired NTP server in /private/etc/ntp.conf through a corresponding server entry.              
                                                                                                                    
@@ -490,20 +489,20 @@ Enable Network Time Synchronization via NTP
 
   ----------------------------------------------------------------------------------------------------------------------------
 
-Disable Bluetooth
+Disable Bluetooth - Optional
 -----------------
 
   -------------------------------------------------------------------------
-  -   Disbale Bluetooth in *System Preferences* → *Bluetooth.*   Optional
+  -   Disbale Bluetooth in *System Preferences* → *Bluetooth.* 
                                                                  
 
   -------------------------------------------------------------------------
 
-Disable Location Services
+Disable Location Services  - Mandatory
 -------------------------
 
   ----------------------------------------------------------------------------------------------------------------------------------
-  -   Go to *System Preferences* → *Security & Privacy.*                                                                 Mandatory
+  -   Go to *System Preferences* → *Security & Privacy.*                                                             
                                                                                                                          
   -   Choose tab *Privacy.*                                                                                              
                                                                                                                          
@@ -513,11 +512,11 @@ Disable Location Services
   ---------------------------------------------------------------------------------------------------------------------- -----------
   ----------------------------------------------------------------------------------------------------------------------------------
 
-Enable Firewall
+Enable Firewall - Mandatory
 ---------------
 
   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   Go to *System Preferences* → *Security & Privacy.*                                                                                                                                                           Mandatory
+  -   Go to *System Preferences* → *Security & Privacy.*                                                                                                                                                          
                                                                                                                                                                                                                    
   -   Choose tab *Firewall.*                                                                                                                                                                                       
                                                                                                                                                                                                                    
@@ -533,11 +532,11 @@ Enable Firewall
                                                                                                                                                                                                                    
   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Disable Wake-on-LAN
+Disable Wake-on-LAN - Mandatory
 -------------------
 
   -------------------------------------------------------------
-  -   Go to *System Preferences* → *Energy Saver*   Mandatory
+  -   Go to *System Preferences* → *Energy Saver* 
                                                     
   -   Choose tab *Options*                          
                                                     
