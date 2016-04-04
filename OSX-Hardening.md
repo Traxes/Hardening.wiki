@@ -104,16 +104,19 @@ once the setting is applied.
   ------------------
   -   Go to *Security and Privacy* settings in the *System Preferences* menu
                                                                                
-  -   Check *Disable automatic login*                                                                                                                    
+  -   Check *Disable automatic login*   
+                                                                                                                 
   ----------------------------------------------------------------------------------------
 
 ##Enable Single User Mode Authentication
 
 ---
+
   -   Change *secure* to *insecure* in /etc/ttys
                                                                                                                                       
-  > If the root account is disabled, booting into single user mode is not possible.                                                   
-
+  > If the root account is disabled, booting into single user mode is not possible. 
+                                                  
+---
 
 ##Require Username and Password for Login 
 
