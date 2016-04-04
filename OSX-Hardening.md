@@ -101,12 +101,12 @@ once the setting is applied.
 
 ##Disable Auto-login
 
-  ------------------
+------------------
   -   Go to *Security and Privacy* settings in the *System Preferences* menu
                                                                                
   -   Check *Disable automatic login*   
                                                                                                                  
-  ----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------
 
 ##Enable Single User Mode Authentication
 
@@ -126,7 +126,7 @@ once the setting is applied.
                                                                           
   -   At *Display login window as* select *Name and password*. 
                                                                                
-  -----------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------
 
 ##Disable Password Hints 
 
@@ -148,7 +148,7 @@ once the setting is applied.
                                                                                                                                 
   > defaults -currentHost write com.apple.screensaver idleTime -int 300                                                         
 
-  -----------------------------------------------------------------------------------------------------------------------------------------
+---
 
 ##Require Password to Unlock Screensaver
 
@@ -162,7 +162,7 @@ once the setting is applied.
                                                                               
   -   Set duration to *immediately.*       
                                    
-  ---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
 
 ##Restrict  Configuration
 
@@ -182,7 +182,7 @@ once the setting is applied.
 
 ##Disable Unauthorized Administrative Access for Sessions Locked Through Screensaver
 
-  ---------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------
   -   In /etc/authorization edit the section system.login.screensaver as follows: 
 ```                                                                         
   <key>system.login.screensaver</key>                                                                                                                 
@@ -211,13 +211,13 @@ once the setting is applied.
  </dict>   
 ```                           
                                        
-  ---------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------
 
 #System Security
 
 ##Automativally Lock Login Keychain
 
-  --------------------------------------------------------------------------
+--------------------------------------------------------------------------
   -   Open *Keychain Acces* and select the *login* keychain.
                                                                  
   -   Choose *Edit* → *Change Settings for KeychainI “login”.*   
@@ -226,22 +226,22 @@ once the setting is applied.
                                                                  
   -   Check *Lock when sleeping.*                                
                                                                  
-  --------------------------------------------------------------------------
+--------------------------------------------------------------------------
 
 ##Change Initial Password for Login Keychain
 
-  -------------------------------------------------------------------------
+-------------------------------------------------------------------------
   -   Open *Keychain Acces* and select the *login* keychain.
                                                                 
   -   Choose *Edit* → *Change Password for Keychain “login”.*   
                                                                 
   -   Set a new password *different* to the login password.     
                                                                 
-  -------------------------------------------------------------------------
+-------------------------------------------------------------------------
 
 ##Enable Automatic Updates
 
-  ------------------------------------------------------------------------------
+------------------------------------------------------------------------------
   -   Go to *App Store* settings in the *System Preferences* menu. 
                                                                      
   -   Check *Automatically check for updates .*                      
@@ -252,22 +252,23 @@ once the setting is applied.
                                                                      
   -   Check *Install system data files and security updates.*<sup>[2](#2)</sup>    
                                                                      
-  ------------------------------------------------------------------------------
+------------------------------------------------------------------------------
 
 ##Disable Guest Access
 
-  -----------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------
   -   Go to *Users & Groups* settings in the *System Preferences* menu. 
                                                                           
   -   Choose the *Guest User.*                                            
                                                                           
   -   Uncheck *Allow guests to login into this computer.*                 
                                                                           
-  -----------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------
 
 ##Enable Gatekeeper
 
-  -----------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------
+
   -   Go to *System Preferences* → *Security & Privacy.*                                                                                                                                                                                                                                                                                                                               
                                                                                                                                                                                                                                                                                                                                                                                         
   -   Choose tab *General.*                                                                                                                                                                                                                                                                                                                                                             
@@ -276,11 +277,12 @@ once the setting is applied.
                                                                                                                                                                                                                                                                                                                                                                                         
   This will prevent unsigned application bundles from being executed. This does not cover applications/binaries that are not bundles. Unsigned application bundles from trusted sources can be executed by performing a right-click on the application bundle, choose *Open*, and confirm the warning dialog with Open. An exception for this bundle will be generated automatically.   
 
-  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+---
 
 ##Set EFI Password
 
-  ----------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------
+
   Prevent unauthorized access to the EFI of the system by setting a firmware password. 
                                                                                            
   -   Use the Firmware Password Utility to set a firmware password.                        
@@ -288,18 +290,19 @@ once the setting is applied.
   > This will require the password to be entered when booting into Single User, Verbose                                                                                         
   > or Target Disk mode as well as booting into the recovery mode (command-r).             
 
-  ----------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------
 
 ##Disable Core Dumps
 
-  ------------------------------------------------------------------------------------------------------------ ----------
+---
+
 `launchctl limit core 0`
 
-  ------------------------------------------------------------------------------------------------------------ ----------
+---
 
 ##Prevent Safari from Opening Known File Types
 
-  --------------------------------------------------------------
+--------------------------------------------------------------
   -   Launch the *Safari* browser application.  
                                                      
   -   Choose *Preferences.*                          
@@ -308,27 +311,30 @@ once the setting is applied.
                                                      
   -   Uncheck *Open safe files after downloading.*   
                                                                                                          
-  --------------------------------------------------------------
+--------------------------------------------------------------
 
 ##Set Strict Global umask
 
-  -----------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------
                                                                                                    
   `echo "umask 027" >> /etc/launchd.conf `                                                
                                                                                                               
   > This might break the installation of additional software that relies on a less strict umask.   
 
-  -----------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------
 
 ##Set Strict Home Directory Permissions
 
-  ------------------------------------------------------------------------------------------------                                                                                      
+------------------------------------------------------------------------------------------------                                                                                      
+
    `chmod 700 /Users/<username>`                                              
-  ------------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------------------------------
 
 ##Enable Secure Erase of Deleted Files in Trash
 
-  --------------------------------------------------
+--------------------------------------------------
+
   -   Launch the *Finder* application. 
                                          
   -   Choose *Preferences.*              
@@ -337,11 +343,12 @@ once the setting is applied.
                                          
   -   Check *Empty Trash securely.*      
                                          
-  --------------------------------------------------
+--------------------------------------------------
 
 ##Implement Hard Disk Encryption
 
-  -------------------------------------------------------------
+-------------------------------------------------------------
+
   -   Launch the *System preferences* application. 
                                                      
   -   Choose *Security & Privacy.*                   
@@ -350,15 +357,14 @@ once the setting is applied.
                                                      
   -   Turn FileVault on.                             
                                                      
-                                                     
-  -------------------------------------------------- ----------
-  -------------------------------------------------------------
+---
 
 #Network Security
 
 ##Disable Apple File Protocol (AFP)
 
 ------------------------------------------
+
   -   Go to *System Preferences* → *Sharing.*                                                                                                                        
                                                                                                                                                                      
   -   Select *File Sharing.*                                                                                                                                         
@@ -373,7 +379,7 @@ once the setting is applied.
                                                                                                                                                                      
   > Disabled per default on OS X 10.8.           
                                                                                                                         
-  -----------------------------------------------------------------------------------------------------------------------------------
+---
 
 ##Disable File Transfer Protocol (FTP) daemon
 
@@ -387,28 +393,30 @@ once the setting is applied.
 
 ##Disable File Sharing
 
-  --------------------------------------------------------
+--------------------------------------------------------
+
   -   Go to *System Preferences* → *Sharing.* 
                                                 
   -   Uncheck *File Sharing.*                   
-                                                
-                                                
-  --------------------------------------------------------
+                                                                                                
+--------------------------------------------------------
 
 ##Disable Printer Sharing
 
-  ------------------------------------------------------------------------------------------------------------------------------
+---
+
   -   Go to *System Preferences* → *Sharing.*
                                                                                                                       
   -   Uncheck *Printer Sharing.*   
                                                                                                                       
   > Disabled per default on OS X 10.8.   
                                                                                
-  ------------------------------------------------------------------------------------------------------------------------------
+---
 
 ##Disable Additional and Unnecessary Services
 
----------------------------------------------------
+---
+
   -   Disable services which are not needed or required by other applications/services.
                                                                                                                                                                              
    `launchctl unload -w <FullPathToPlistFile>`                                                                                                                     
@@ -432,7 +440,8 @@ software components or services.
 
 ##Set Hardened TCP/IP Kernel Parameters
 
-  ------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+
   -   Set kernel parameters in /etc/sysctl.conf:                   
                                                                      
       -   net.inet.ip.fw.verbose = 1                                 
@@ -463,11 +472,12 @@ software components or services.
                                                                      
   The system must be restarted before these changes become active.   
 
-  ------------------------------------------------------------------------------
+------------------------------------------------------------------------------
 
 ##Enable Network Time Synchronization via NTP
 
-  ----------------------------------------------------------------------------------------------------------------------------
+---
+
   -   Edit /private/etc/hostconfig and change TIMESYNC to YES.                                                  
                                                                                                                    
   -   Configure the desired NTP server in /private/etc/ntp.conf through a corresponding server entry.              
@@ -476,27 +486,32 @@ software components or services.
                                                                                                                    
    `launchctl load -w /System/Library/LaunchDaemons/org.ntp.ntpd.plist`                                          
 
-  ----------------------------------------------------------------------------------------------------------------------------
+---
 
 ##Disable Bluetooth
 
-  -------------------------------------------------------------------------
+---
+
   -   Disbale Bluetooth in *System Preferences* → *Bluetooth.* 
-  -------------------------------------------------------------------------
+
+---
 
 ##Disable Location Services 
-  ----------------------------------------------------------------------------------------------------------------------------------
+
+---
+
   -   Go to *System Preferences* → *Security & Privacy.*                                                             
                                                                                                                          
   -   Choose tab *Privacy.*                                                                                              
                                                                                                                          
   -   Uncheck *Enable Location Services* or uncheck applications which should NOT be able to access location services.   
                                                                                                                          
-  ----------------------------------------------------------------------------------------------------------------------------------
+---
 
 ##Enable Firewall
 
 -----------------------------------------------------------------------------------------
+
   -   Go to *System Preferences* → *Security & Privacy.*                                                                                                                                                          
                                                                                                                                                                                                                    
   -   Choose tab *Firewall.*                                                                                                                                                                                       
@@ -515,18 +530,20 @@ software components or services.
 
 ##Disable Wake-on-LAN
 
-  -------------------------------------------------------------
+-------------------------------------------------------------
+
   -   Go to *System Preferences* → *Energy Saver* 
                                                     
   -   Choose tab *Options*                          
                                                     
   -   Uncheck *Wake for network access.*            
                                                     
-  -------------------------------------------------------------
+-------------------------------------------------------------
 
 ##Limit IPv6 to Local Subnet/Disable IPv6<sup>[3](#3)</sup>
 
 --------------------
+
   -   Go to *System Preferences* → *Network.*                                                                                                  
                                                                                                                                                
   -   For all relevant interfaces click *Advanced….*                                                                                           
@@ -539,7 +556,6 @@ software components or services.
                                                                                                                                                
   -   To disable IPv6 on a specific network device: *networksetup -setv6off Wi-Fi*                                                             
                                                                                                                                                
-
 --------------------
 
 #Logging & Monitoring
@@ -547,6 +563,7 @@ software components or services.
 ##Enable BSM Audit
 
 --------------------------
+
   -   Edit /etc/security/audit\_control and include the following lines:                                                                             
                                                                                                                                                      
   > dir:/var/audit                                                                                                                                   
