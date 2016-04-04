@@ -173,7 +173,7 @@ once the setting is applied.
                                                                                                                                                                              
   > Defaults timestamp\_timeout=0                                                                                                                                              
                                                                                                                                                                              
-  > Defaults tty\_tickets<sup>[1](#my1)</sup>                                                                                                                                                  
+  > Defaults tty\_tickets<sup>[1](#1)</sup>                                                                                                                                                  
 
 -----------------------------------------------------------------------
 
@@ -247,7 +247,7 @@ once the setting is applied.
                                                                      
   -   Check *Install app updates.*                                   
                                                                      
-  -   Check *Install system data files and security updates.*[^2]    
+  -   Check *Install system data files and security updates.*<sup>[2](#2)</sup>    
                                                                      
   ------------------------------------------------------------------------------
 
@@ -521,7 +521,7 @@ software components or services.
                                                     
   -------------------------------------------------------------
 
-##Limit IPv6 to Local Subnet/Disable IPv6[^3]
+##Limit IPv6 to Local Subnet/Disable IPv6<sup>[3](#3)</sup>
 
 --------------------
   -   Go to *System Preferences* → *Network.*                                                                                                  
