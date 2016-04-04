@@ -80,8 +80,7 @@ Through Screensaver](#disable-unauthorized-administrative-access-for-sessions-lo
 
 [Apendix: List of Services](#apendix-list-of-services)
 
-Introduction
-============
+#Introduction
 
 As no official hardening guide for Apple’s OS X Mountain Lion is
 available yet, ERNW has compiled the most relevant settings into this
@@ -98,36 +97,36 @@ MUST (mandatory) or a SHOULD (optional) from our point of view.
 may be required functionality on the system that will become unavailable
 once the setting is applied.
 
-Authentication
-==============
+#Authentication
 
-Disable Auto-login
-------------------
+##Disable Auto-login
+
   ------------------
   -   Go to *Security and Privacy* settings in the *System Preferences* menu
                                                                                
   -   Check *Disable automatic login*                                                                                                                    
   ----------------------------------------------------------------------------------------
 
-Enable Single User Mode Authentication
--------------------------------------------------------------------------------------------------
+##Enable Single User Mode Authentication
+
+---
   -   Change *secure* to *insecure* in /etc/ttys
                                                                                                                                       
   > If the root account is disabled, booting into single user mode is not possible.                                                   
 
----
 
-Require Username and Password for Login 
+##Require Username and Password for Login 
+
 -----------------------------------------
 
   -   Go to *Users & Groups* settings in the *System Preferences* menu.
                                                                           
   -   At *Display login window as* select *Name and password*. 
-                                                           
-                    
------------------------------------------------------------------------------------
+                                                                               
+  -----------------------------------------------------------------------------------
 
-Disable Password Hints 
+##Disable Password Hints 
+
 ----------------------
 
   -   Go to *Users & Groups* settings in the *System Preferences* menu.
@@ -135,11 +134,11 @@ Disable Password Hints
   -   Choose *Login options.*                                             
                                                                           
   -   Uncheck *Show password hints.*             
-
                                                                                            
------------------------------------------------------------------------------------
+  -----------------------------------------------------------------------------------
 
-Set Screensaver Inactivity Interval
+##Set Screensaver Inactivity Interval
+
 ------------------------------------
 
   -   Set the inactivity interval to 5min.
@@ -148,7 +147,8 @@ Set Screensaver Inactivity Interval
 
   -----------------------------------------------------------------------------------------------------------------------------------------
 
-Require Password to Unlock Screensaver
+##Require Password to Unlock Screensaver
+
 --------------------------------------
 
   -   Go to *Security & Privacy* settings in the *System Preferences* menu.
@@ -161,7 +161,8 @@ Require Password to Unlock Screensaver
                                    
   ---------------------------------------------------------------------------------------
 
-Restrict  Configuration
+##Restrict  Configuration
+
 ---------------------------
 
   -   Open the  configuration file:
@@ -176,8 +177,7 @@ Restrict  Configuration
 
 -----------------------------------------------------------------------
 
-Disable Unauthorized Administrative Access for Sessions Locked Through Screensaver
-----------------------------------------------------------------------------------
+##Disable Unauthorized Administrative Access for Sessions Locked Through Screensaver
 
   ---------------------------------------------------------------------------------------------
   -   In /etc/authorization edit the section system.login.screensaver as follows: 
@@ -210,10 +210,10 @@ Disable Unauthorized Administrative Access for Sessions Locked Through Screensav
                                        
   ---------------------------------------------------------------------------------------------
 
-System Security
-===============
-Automativally Lock Login Keychain
----------------------------------
+#System Security
+
+##Automativally Lock Login Keychain
+
   --------------------------------------------------------------------------
   -   Open *Keychain Acces* and select the *login* keychain.
                                                                  
@@ -225,8 +225,7 @@ Automativally Lock Login Keychain
                                                                  
   --------------------------------------------------------------------------
 
-Change Initial Password for Login Keychain
-------------------------------------------
+##Change Initial Password for Login Keychain
 
   -------------------------------------------------------------------------
   -   Open *Keychain Acces* and select the *login* keychain.
@@ -237,8 +236,7 @@ Change Initial Password for Login Keychain
                                                                 
   -------------------------------------------------------------------------
 
-Enable Automatic Updates
-------------------------
+##Enable Automatic Updates
 
   ------------------------------------------------------------------------------
   -   Go to *App Store* settings in the *System Preferences* menu. 
@@ -253,8 +251,7 @@ Enable Automatic Updates
                                                                      
   ------------------------------------------------------------------------------
 
-Disable Guest Access
---------------------
+##Disable Guest Access
 
   -----------------------------------------------------------------------------------
   -   Go to *Users & Groups* settings in the *System Preferences* menu. 
@@ -265,8 +262,7 @@ Disable Guest Access
                                                                           
   -----------------------------------------------------------------------------------
 
-Enable Gatekeeper
------------------
+##Enable Gatekeeper
 
   -----------------------------------------------------------------------------------------------------------------------------------
   -   Go to *System Preferences* → *Security & Privacy.*                                                                                                                                                                                                                                                                                                                               
@@ -279,8 +275,8 @@ Enable Gatekeeper
 
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Set EFI Password
----------------------------------------------------------------------------------------------------
+##Set EFI Password
+
   ----------------------------------------------------------------------------------------------------
   Prevent unauthorized access to the EFI of the system by setting a firmware password. 
                                                                                            
@@ -291,15 +287,14 @@ Set EFI Password
 
   ----------------------------------------------------------------------------------------------------
 
-Disable Core Dumps
-------------------
+##Disable Core Dumps
+
   ------------------------------------------------------------------------------------------------------------ ----------
 `launchctl limit core 0`
 
   ------------------------------------------------------------------------------------------------------------ ----------
 
-Prevent Safari from Opening Known File Types
---------------------------------------------
+##Prevent Safari from Opening Known File Types
 
   --------------------------------------------------------------
   -   Launch the *Safari* browser application.  
@@ -309,12 +304,10 @@ Prevent Safari from Opening Known File Types
   -   Choose tab *General.*                          
                                                      
   -   Uncheck *Open safe files after downloading.*   
-                                                     
-                                                     
+                                                                                                         
   --------------------------------------------------------------
 
-Set Strict Global umask
------------------------
+##Set Strict Global umask
 
   -----------------------------------------------------------------------------------------------------------
                                                                                                    
@@ -324,17 +317,14 @@ Set Strict Global umask
 
   -----------------------------------------------------------------------------------------------------------
 
-Set Strict Home Directory Permissions
--------------------------------------
+##Set Strict Home Directory Permissions
 
   ------------------------------------------------------------------------------------------------                                                                                      
    `chmod 700 /Users/<username>`                                              
 
-  ------------------------------------------------------------------------------------- ----------
   ------------------------------------------------------------------------------------------------
 
-Enable Secure Erase of Deleted Files in Trash
-----------------------------------------------------------------------------------------------
+##Enable Secure Erase of Deleted Files in Trash
 
   --------------------------------------------------
   -   Launch the *Finder* application. 
@@ -348,8 +338,7 @@ Enable Secure Erase of Deleted Files in Trash
                                          
   --------------------------------------------------
 
-Implement Hard Disk Encryption
-------------------------------
+##Implement Hard Disk Encryption
 
   -------------------------------------------------------------
   -   Launch the *System preferences* application. 
@@ -364,13 +353,11 @@ Implement Hard Disk Encryption
   -------------------------------------------------- ----------
   -------------------------------------------------------------
 
-Network Security
-================
+#Network Security
 
-Disable Apple File Protocol (AFP)
----------------------------------
+##Disable Apple File Protocol (AFP)
 
-  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------
   -   Go to *System Preferences* → *Sharing.*                                                                                                                        
                                                                                                                                                                      
   -   Select *File Sharing.*                                                                                                                                         
@@ -385,21 +372,19 @@ Disable Apple File Protocol (AFP)
                                                                                                                                                                      
   > Disabled per default on OS X 10.8.           
                                                                                                                         
-  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  -----------------------------------------------------------------------------------------------------------------------------------
 
-Disable File Transfer Protocol (FTP) daemon
--------------------------------------------
+##Disable File Transfer Protocol (FTP) daemon
 
-  -----------------------------------------------------------------------------------------------------------------------------------------------------------------
+------------------------------
                                                                                                                                          
  `launchctl unload -w /System/Library/LaunchDaemons/ftp.plist`   
                                                                                                                                                          
   > Disabled per default on OS X 10.8.                                                                                                                     
 
-  -----------------------------------------------------------------------------------------------------------------------------------------------------------------
+------------------------------
 
-Disable File Sharing
---------------------
+##Disable File Sharing
 
   --------------------------------------------------------
   -   Go to *System Preferences* → *Sharing.* 
@@ -409,8 +394,7 @@ Disable File Sharing
                                                 
   --------------------------------------------------------
 
-Disable Printer Sharing
------------------------
+##Disable Printer Sharing
 
   ------------------------------------------------------------------------------------------------------------------------------
   -   Go to *System Preferences* → *Sharing.*
@@ -421,10 +405,9 @@ Disable Printer Sharing
                                                                                
   ------------------------------------------------------------------------------------------------------------------------------
 
-Disable Additional and Unnecessary Services
--------------------------------------------
+##Disable Additional and Unnecessary Services
 
-  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------
   -   Disable services which are not needed or required by other applications/services.
                                                                                                                                                                              
    `launchctl unload -w <FullPathToPlistFile>`                                                                                                                     
@@ -443,13 +426,10 @@ Disable Additional and Unnecessary Services
                                                                                                                                                                              
       -   /Users/*USERNAME*/Library/LaunchAgents                                          
                                                                                                                                                                              
-  Before disabling a service it must be ensured that its functionality is not required by other                                                                              
-                                                                                                                                                                             
-  software components or services.                                                                                                                                           
-  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Before disabling a service it must be ensured that its functionality is not required by other                                                                                                                                                                                                                                                           
+software components or services.                                                                                                                                           
 
-Set Hardened TCP/IP Kernel Parameters
--------------------------------------
+##Set Hardened TCP/IP Kernel Parameters
 
   ------------------------------------------------------------------------------
   -   Set kernel parameters in /etc/sysctl.conf:                   
@@ -484,8 +464,7 @@ Set Hardened TCP/IP Kernel Parameters
 
   ------------------------------------------------------------------------------
 
-Enable Network Time Synchronization via NTP
--------------------------------------------
+##Enable Network Time Synchronization via NTP
 
   ----------------------------------------------------------------------------------------------------------------------------
   -   Edit /private/etc/hostconfig and change TIMESYNC to YES.                                                  
@@ -498,18 +477,13 @@ Enable Network Time Synchronization via NTP
 
   ----------------------------------------------------------------------------------------------------------------------------
 
-Disable Bluetooth
------------------
+##Disable Bluetooth
 
   -------------------------------------------------------------------------
   -   Disbale Bluetooth in *System Preferences* → *Bluetooth.* 
-                                                                 
-
   -------------------------------------------------------------------------
 
-Disable Location Services 
--------------------------
-
+##Disable Location Services 
   ----------------------------------------------------------------------------------------------------------------------------------
   -   Go to *System Preferences* → *Security & Privacy.*                                                             
                                                                                                                          
@@ -517,14 +491,11 @@ Disable Location Services
                                                                                                                          
   -   Uncheck *Enable Location Services* or uncheck applications which should NOT be able to access location services.   
                                                                                                                          
-                                                                                                                         
-  ---------------------------------------------------------------------------------------------------------------------- -----------
   ----------------------------------------------------------------------------------------------------------------------------------
 
-Enable Firewall
----------------
+##Enable Firewall
 
-  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
   -   Go to *System Preferences* → *Security & Privacy.*                                                                                                                                                          
                                                                                                                                                                                                                    
   -   Choose tab *Firewall.*                                                                                                                                                                                       
@@ -539,10 +510,9 @@ Enable Firewall
                                                                                                                                                                                                                    
   -   Check *Enable stealth mode.*                                                                                                                                                                                 
                                                                                                                                                                                                                    
-  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
 
-Disable Wake-on-LAN
--------------------
+##Disable Wake-on-LAN
 
   -------------------------------------------------------------
   -   Go to *System Preferences* → *Energy Saver* 
@@ -553,10 +523,9 @@ Disable Wake-on-LAN
                                                     
   -------------------------------------------------------------
 
-Limit IPv6 to Local Subnet/Disable IPv6[^3]
--------------------------------------------
+##Limit IPv6 to Local Subnet/Disable IPv6[^3]
 
-  -------------------------------------------------------------------------------------------------------------------------------------------------------
+--------------------
   -   Go to *System Preferences* → *Network.*                                                                                                  
                                                                                                                                                
   -   For all relevant interfaces click *Advanced….*                                                                                           
@@ -570,15 +539,13 @@ Limit IPv6 to Local Subnet/Disable IPv6[^3]
   -   To disable IPv6 on a specific network device: *networksetup -setv6off Wi-Fi*                                                             
                                                                                                                                                
 
-  -------------------------------------------------------------------------------------------------------------------------------------------------------
+--------------------
 
-Logging & Monitoring
-====================
+#Logging & Monitoring
 
-Enable BSM Audit
-----------------
+##Enable BSM Audit
 
-  -------------------------------------------------------------------------------------------------------------------------------------------------------------
+--------------------------
   -   Edit /etc/security/audit\_control and include the following lines:                                                                             
                                                                                                                                                      
   > dir:/var/audit                                                                                                                                   
@@ -609,10 +576,9 @@ Enable BSM Audit
                                                                                                                                                      
   As only new processes will be audited, the system must be restarted.                                                                               
 
-  -------------------------------------------------------------------------------------------------------------------------------------------------------------
+--------------------------
 
-Apendix: List of Services
-=========================
+#Apendix: List of Services
 
 The following table lists service files and the corresponding
 functionality that should be disabled/must not be enabled unless
