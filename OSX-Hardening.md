@@ -118,7 +118,7 @@ Enable Single User Mode Authentication
 
 Require Username and Password for Login 
 -----------------------------------------
-  -----------------------------------------------------------------------------------
+
   -   Go to *Users & Groups* settings in the *System Preferences* menu.
                                                                           
   -   At *Display login window as* select *Name and password*.                                                                                
@@ -126,7 +126,7 @@ Require Username and Password for Login
 
 Disable Password Hints 
 ----------------------
-  -----------------------------------------------------------------------------------
+
   -   Go to *Users & Groups* settings in the *System Preferences* menu.
                                                                           
   -   Choose *Login options.*                                             
@@ -136,7 +136,7 @@ Disable Password Hints
 
 Set Screensaver Inactivity Interval
 ------------------------------------
-  -----------------------------------------------------------------------------------------------------------------------------------------
+
   -   Set the inactivity interval to 5min.
                                                                                                                                 
   > defaults -currentHost write com.apple.screensaver idleTime -int 300                                                         
@@ -145,7 +145,7 @@ Set Screensaver Inactivity Interval
 
 Require Password to Unlock Screensaver
 --------------------------------------
-  ---------------------------------------------------------------------------------------
+
   -   Go to *Security & Privacy* settings in the *System Preferences* menu.
                                                                               
   -   Choose tab *General.*                                                   
@@ -157,7 +157,7 @@ Require Password to Unlock Screensaver
 
 Restrict  Configuration
 ---------------------------
-  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
   -   Open the  configuration file:
                                                                                                                                                                              
    > visudo                                                                                                                                                                
