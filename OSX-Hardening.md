@@ -9,7 +9,7 @@ Table of Content
 
 [Enable Single User Mode Authentication](#enable-single-user-mode-authentication)
 
-[Require Username *and* Password for Login](#require-username-*and*-password-for-login)
+[Require Username and Password for Login](#require-username-and-password-for-login)
 
 [Disable Password Hints](#disable-password-hints)
 
@@ -116,7 +116,7 @@ Enable Single User Mode Authentication
   > If the root account is disabled, booting into single user mode is not possible.                                                   
 
 
-Require Username *and* Password for Login 
+Require Username and Password for Login 
 -----------------------------------------
   -----------------------------------------------------------------------------------
   -   Go to *Users & Groups* settings in the *System Preferences* menu.
