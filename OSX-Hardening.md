@@ -98,164 +98,117 @@ MUST (mandatory) or a SHOULD (optional) from our point of view.
 may be required functionality on the system that will become unavailable
 once the setting is applied.
 
-1.  Authentication
-    ==============
+Authentication
+==============
 
-2.  Disable Auto-login
+Disable Auto-login  - Mandatory
+------------------
   ------------------
-
-  ----------------------------------------------------------------------------------------
-  -   Go to *Security and Privacy* settings in the *System Preferences* menu   Mandatory
+  -   Go to *Security and Privacy* settings in the *System Preferences* menu
                                                                                
-  -   Check *Disable automatic login*                                          
-                                                                               
-                                                                               
-  ---------------------------------------------------------------------------- -----------
+  -   Check *Disable automatic login*                                                                                                                    
   ----------------------------------------------------------------------------------------
 
-Enable Single User Mode Authentication 
----------------------------------------
-
-  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)Change *secure* to *insecure* in /etc/ttys
+Enable Single User Mode Authentication - Optional
+-------------------------------------------------------------------------------------------------
+  -   Change *secure* to *insecure* in /etc/ttys
                                                                                                                                       
   > If the root account is disabled, booting into single user mode is not possible.                                                   
-  ----------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------
-  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Require Username *and* Password for Login
+
+Require Username *and* Password for Login  - Mandatory
 -----------------------------------------
-
   -----------------------------------------------------------------------------------
-  -   Go to *Users & Groups* settings in the *System Preferences* menu.   Mandatory
+  -   Go to *Users & Groups* settings in the *System Preferences* menu.
                                                                           
-  -   At *Display login window as* select *Name and password*.            
-                                                                          
-                                                                          
-  ----------------------------------------------------------------------- -----------
+  -   At *Display login window as* select *Name and password*.                                                                                
   -----------------------------------------------------------------------------------
 
-Disable Password Hints
+Disable Password Hints  - Mandatory
 ----------------------
-
   -----------------------------------------------------------------------------------
-  -   Go to *Users & Groups* settings in the *System Preferences* menu.   Mandatory
+  -   Go to *Users & Groups* settings in the *System Preferences* menu.
                                                                           
   -   Choose *Login options.*                                             
                                                                           
-  -   Uncheck *Show password hints.*                                      
-                                                                          
-                                                                          
-  ----------------------------------------------------------------------- -----------
+  -   Uncheck *Show password hints.*                                                                                                        
   -----------------------------------------------------------------------------------
 
-Set Screensaver Inactivity Interval 
+Set Screensaver Inactivity Interval - Mandatory
 ------------------------------------
-
   -----------------------------------------------------------------------------------------------------------------------------------------
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Set the inactivity interval to 5min.   Mandatory
+  -   Set the inactivity interval to 5min.
                                                                                                                                 
   > defaults -currentHost write com.apple.screensaver idleTime -int 300                                                         
-  ----------------------------------------------------------------------------------------------------------------------------- -----------
+
   -----------------------------------------------------------------------------------------------------------------------------------------
 
-Require Password to Unlock Screensaver
+Require Password to Unlock Screensaver - Mandatory
 --------------------------------------
-
   ---------------------------------------------------------------------------------------
-  -   Go to *Security & Privacy* settings in the *System Preferences* menu.   Mandatory
+  -   Go to *Security & Privacy* settings in the *System Preferences* menu.
                                                                               
   -   Choose tab *General.*                                                   
                                                                               
   -   Check *Require password \[…\] after sleep or screen saver begins.*      
                                                                               
   -   Set duration to *immediately.*                                          
-                                                                              
-                                                                              
-  --------------------------------------------------------------------------- -----------
   ---------------------------------------------------------------------------------------
 
-Restrict  Configuration
+Restrict  Configuration - Mandatory
 ---------------------------
+  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  -   Open the  configuration file:
+                                                                                                                                                                             
+   > visudo                                                                                                                                                                
+                                                                                                                                                                             
+  -   Restrict  usage to one single command and to the authenticated terminal only:   
+                                                                                                                                                                             
+  > Defaults timestamp\_timeout=0                                                                                                                                              
+                                                                                                                                                                             
+  > Defaults tty\_tickets[^1]                                                                                                                                                  
 
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Open the  configuration file:                                                   Mandatory
-                                                                                                                                                                             
-   visudo                                                                                                                                                                
-                                                                                                                                                                             
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Restrict  usage to one single command and to the authenticated terminal only:   
-                                                                                                                                                                             
-  Defaults timestamp\_timeout=0                                                                                                                                              
-                                                                                                                                                                             
-  Defaults tty\_tickets[^1]                                                                                                                                                  
-  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -----------
-  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Disable Unauthorized Administrative Access for Sessions Locked Through Screensaver
+Disable Unauthorized Administrative Access for Sessions Locked Through Screensaver - Mandatory
 ----------------------------------------------------------------------------------
 
   ---------------------------------------------------------------------------------------------
-  -   In /etc/authorization edit the section system.login.screensaver as follows:   Mandatory
- ```                                                                                 
-  <key>system.login.screensaver</key>                                 
-                                                                                   
-  <dict>                                                                    
-                                                                                   
-  <key>class</key>                                                    
-                                                                                   
-  <string>rule</string>                                               
-                                                                                   
-  <key>comment</key>                                                  
-                                                                                   
-  <string>The owner can unlock the screensaver.</string>              
-                                                                                   
-  <key>rule</key>                                                     
-                                                                                   
-  <string>*authenticate-session-owner-or-group*</string> 
-```                                                                                              
-  Go to the rules section and add the following element:                            
-```                                                                    
- <key>authenticate-session-owner-or-group</key>                        
-                                                                                    
- <dict>                                                                      
-                                                                                    
- <key>allow-root</key>                                                 
-                                                                                    
- <false/>                                                                    
-                                                                                    
- <key>class</key>                                                      
-                                                                                    
- <string>user</string>                                                 
-                                                                                    
- <key>comment</key>                                                    
-                                                                                    
- <string>*your comment*</string>                                       
-                                                                                    
- <key>group</key>                                                      
-                                                                                    
- <string>*MAC-ADMIN-GROUP*</string>                                    
-                                                                                    
- <key>session-owner</key>                                              
-                                                                                    
- <true/>                                                                     
-                                                                                    
- <key>shared</key>                                                     
-                                                                                    
- <false/>                                                                    
-                                                                                    
+  -   In /etc/authorization edit the section system.login.screensaver as follows: 
+```                                                                         
+  <key>system.login.screensaver</key>                                                                                                                 
+  <dict>                                                                                                                                                      
+  <key>class</key>                                                                                                                                    
+  <string>rule</string>                                                                                                                             
+  <key>comment</key>                                                                                                                               
+  <string>The owner can unlock the screensaver.</string>                                                                                          
+  <key>rule</key>                                                                                                                                 
+  <string>authenticate-session-owner-or-group</string>                                                                               
+  Go to the rules section and add the following element:                                                                                         
+ <key>authenticate-session-owner-or-group</key>                                                                                                         
+ <dict>                                                                                                                                                    
+ <key>allow-root</key>                                                                                                                               
+ <false/>                                                                                                                                                     
+ <key>class</key>                                                                                                                                    
+ <string>user</string>                                                                                                                                
+ <key>comment</key>                                                                                                                                 
+ <string>your comment</string>                                                                                                                       
+ <key>group</key>                                                                                                                                     
+ <string>MAC-ADMIN-GROUP</string>                                                                                                         
+ <key>session-owner</key>                                                                                                                             
+ <true/>                                                                                                                                                     
+ <key>shared</key>                                                                                                                                   
+ <false/>                                                                                                                                                   
  </dict>   
 ```                                                                  
-  --------------------------------------------------------------------------------- -----------
   ---------------------------------------------------------------------------------------------
 
-1.  System Security
-    ===============
-
-2.  Automativally Lock Login Keychain
-    ---------------------------------
-
+System Security
+===============
+Automativally Lock Login Keychain - Mandatory
+---------------------------------
   --------------------------------------------------------------------------
-  -   Open *Keychain Acces* and select the *login* keychain.     Mandatory
+  -   Open *Keychain Acces* and select the *login* keychain.
                                                                  
   -   Choose *Edit* → *Change Settings for KeychainI “login”.*   
                                                                  
@@ -263,29 +216,25 @@ Disable Unauthorized Administrative Access for Sessions Locked Through Screensav
                                                                  
   -   Check *Lock when sleeping.*                                
                                                                  
-                                                                 
-  -------------------------------------------------------------- -----------
   --------------------------------------------------------------------------
 
-Change Initial Password for Login Keychain
+Change Initial Password for Login Keychain - Mandatory
 ------------------------------------------
 
   -------------------------------------------------------------------------
-  -   Open *Keychain Acces* and select the *login* keychain.    Mandatory
+  -   Open *Keychain Acces* and select the *login* keychain.
                                                                 
   -   Choose *Edit* → *Change Password for Keychain “login”.*   
                                                                 
   -   Set a new password *different* to the login password.     
                                                                 
-                                                                
-  ------------------------------------------------------------- -----------
   -------------------------------------------------------------------------
 
-Enable Automatic Updates
+Enable Automatic Updates - Mandatory
 ------------------------
 
   ------------------------------------------------------------------------------
-  -   Go to *App Store* settings in the *System Preferences* menu.   Mandatory
+  -   Go to *App Store* settings in the *System Preferences* menu. 
                                                                      
   -   Check *Automatically check for updates .*                      
                                                                      
@@ -295,56 +244,51 @@ Enable Automatic Updates
                                                                      
   -   Check *Install system data files and security updates.*[^2]    
                                                                      
-                                                                     
-  ------------------------------------------------------------------ -----------
   ------------------------------------------------------------------------------
 
-Disable Guest Access
+Disable Guest Access - Mandatory
 --------------------
 
   -----------------------------------------------------------------------------------
-  -   Go to *Users & Groups* settings in the *System Preferences* menu.   Mandatory
+  -   Go to *Users & Groups* settings in the *System Preferences* menu. 
                                                                           
   -   Choose the *Guest User.*                                            
                                                                           
   -   Uncheck *Allow guests to login into this computer.*                 
                                                                           
-                                                                          
-  ----------------------------------------------------------------------- -----------
   -----------------------------------------------------------------------------------
 
-Enable Gatekeeper
+Enable Gatekeeper - Optional
 -----------------
 
-  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   Go to *System Preferences* → *Security & Privacy.*                                                                                                                                                                                                                                                                                                                                Optional
+  -----------------------------------------------------------------------------------------------------------------------------------
+  -   Go to *System Preferences* → *Security & Privacy.*                                                                                                                                                                                                                                                                                                                               
                                                                                                                                                                                                                                                                                                                                                                                         
   -   Choose tab *General.*                                                                                                                                                                                                                                                                                                                                                             
                                                                                                                                                                                                                                                                                                                                                                                         
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)Set *Allow applications downloaded from* to *Mac App Store and identified Developers.*                                                                                                                                                                                                         
+  -  Set *Allow applications downloaded from* to *Mac App Store and identified Developers.*                                                                                                                                                                                                         
                                                                                                                                                                                                                                                                                                                                                                                         
   This will prevent unsigned application bundles from being executed. This does not cover applications/binaries that are not bundles. Unsigned application bundles from trusted sources can be executed by performing a right-click on the application bundle, choose *Open*, and confirm the warning dialog with Open. An exception for this bundle will be generated automatically.   
-  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ----------
+
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)Set EFI Password
+Set EFI Password
 ---------------------------------------------------------------------------------------------------
-
   ----------------------------------------------------------------------------------------------------
-  > Prevent unauthorized access to the EFI of the system by setting a firmware password.   Mandatory
+  Prevent unauthorized access to the EFI of the system by setting a firmware password.   Mandatory
                                                                                            
   -   Use the Firmware Password Utility to set a firmware password.                        
                                                                                            
   > This will require the password to be entered when booting into Single User, Verbose    
   >                                                                                        
   > or Target Disk mode as well as booting into the recovery mode (command-r).             
-  ---------------------------------------------------------------------------------------- -----------
+
   ----------------------------------------------------------------------------------------------------
 
-Disable Core Dumps
+Disable Core Dumps - Optional
 ------------------
-
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png) `launchctl limit core 0`   Optional
+  ------------------------------------------------------------------------------------------------------------ ----------
+`launchctl limit core 0`
   ------------------------------------------------------------------------------------------------------------ ----------
 
 Prevent Safari from Opening Known File Types
@@ -360,35 +304,29 @@ Prevent Safari from Opening Known File Types
   -   Uncheck *Open safe files after downloading.*   
                                                      
                                                      
-  -------------------------------------------------- -----------
   --------------------------------------------------------------
 
-Set Strict Global umask
+Set Strict Global umask - Optional
 -----------------------
 
   -----------------------------------------------------------------------------------------------------------
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)              Optional
                                                                                                    
   `echo "umask 027" >> /etc/launchd.conf `                                                
-                                                                                                   
-  > ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)            
-  >                                                                                                
+                                                                                                              
   > This might break the installation of additional software that relies on a less strict umask.   
-  ------------------------------------------------------------------------------------------------ ----------
+
   -----------------------------------------------------------------------------------------------------------
 
-Set Strict Home Directory Permissions
+Set Strict Home Directory Permissions - Optional
 -------------------------------------
 
-  ------------------------------------------------------------------------------------------------
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)   Optional
-                                                                                        
-   `chmod 700 /Users/&lt;*username>*`                                              
+  ------------------------------------------------------------------------------------------------                                                                                      
+   `chmod 700 /Users/<username>`                                              
   ------------------------------------------------------------------------------------- ----------
   ------------------------------------------------------------------------------------------------
 
-<span id="_Toc363064718" class="anchor"><span id="OLE_LINK3" class="anchor"><span id="OLE_LINK4" class="anchor"></span></span></span>Enable Secure Erase of Deleted Files in Trash
-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Enable Secure Erase of Deleted Files in Trash
+----------------------------------------------------------------------------------------------
 
   --------------------------------------------------
   -   Launch the *Finder* application.   Mandatory
@@ -400,7 +338,6 @@ Set Strict Home Directory Permissions
   -   Check *Empty Trash securely.*      
                                          
                                          
-  -------------------------------------- -----------
   --------------------------------------------------
 
 Implement Hard Disk Encryption
@@ -419,11 +356,11 @@ Implement Hard Disk Encryption
   -------------------------------------------------- ----------
   -------------------------------------------------------------
 
-1.  Network Security
-    ================
+Network Security
+================
 
-2.  Disable Apple File Protocol (AFP)
-    ---------------------------------
+Disable Apple File Protocol (AFP)
+---------------------------------
 
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   -   Go to *System Preferences* → *Sharing.*                                                                                                                        Optional
@@ -434,24 +371,23 @@ Implement Hard Disk Encryption
                                                                                                                                                                      
   -   Uncheck *Share files and folders using AFP.*                                                                                                                   
                                                                                                                                                                      
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Alternatively AFP can be disabled using the command line interface:         
+  -  Alternatively AFP can be disabled using the command line interface:         
                                                                                                                                                                      
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)  `launchctl unload -w /System/Library/LaunchDaemons/AppleFileServer.plist`   
+  `launchctl unload -w /System/Library/LaunchDaemons/AppleFileServer.plist`   
                                                                                                                                                                      
-  Disabled per default on OS X 10.8.                                                                                                                                 
-  ------------------------------------------------------------------------------------------------------------------------------------------------------------------ ----------
+  > Disabled per default on OS X 10.8.           
+                                                                                                                        
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Disable File Transfer Protocol (FTP) daemon
+Disable File Transfer Protocol (FTP) daemon - Optional
 -------------------------------------------
 
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)                                                                    Optional
+                                                                                                                                         
+ `launchctl unload -w /System/Library/LaunchDaemons/ftp.plist`   
                                                                                                                                                          
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)  `launchctl unload -w /System/Library/LaunchDaemons/ftp.plist`   
-                                                                                                                                                         
-  Disabled per default on OS X 10.8.                                                                                                                     
-  ------------------------------------------------------------------------------------------------------------------------------------------------------ ----------
+  > Disabled per default on OS X 10.8.                                                                                                                     
+
   -----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Disable File Sharing
@@ -463,28 +399,27 @@ Disable File Sharing
   -   Uncheck *File Sharing.*                   
                                                 
                                                 
-  --------------------------------------------- ----------
   --------------------------------------------------------
 
-Disable Printer Sharing
+Disable Printer Sharing - Optional
 -----------------------
 
   ------------------------------------------------------------------------------------------------------------------------------
-  -   Go to *System Preferences* → *Sharing.*                                                                         Optional
+  -   Go to *System Preferences* → *Sharing.*
                                                                                                                       
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)Uncheck *Printer Sharing.*   
+  -   Uncheck *Printer Sharing.*   
                                                                                                                       
-  > Disabled per default on OS X 10.8.                                                                                
-  ------------------------------------------------------------------------------------------------------------------- ----------
+  > Disabled per default on OS X 10.8.   
+                                                                               
   ------------------------------------------------------------------------------------------------------------------------------
 
 Disable Additional and Unnecessary Services
 -------------------------------------------
 
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Disable services which are not needed or required by other applications/services.   Mandatory
+  -   Disable services which are not needed or required by other applications/services.   Mandatory
                                                                                                                                                                              
-   `launchctl unload -w *<FullPathToPlistFile>*`                                                                                                                     
+   `launchctl unload -w <FullPathToPlistFile>`                                                                                                                     
                                                                                                                                                                              
   -   Servicefiles (Plistfiles) are located in                                                                                                                               
                                                                                                                                                                              
@@ -498,12 +433,11 @@ Disable Additional and Unnecessary Services
                                                                                                                                                                              
       -   /Users/*USERNAME*/Library/LaunchDaemons                                                                                                                            
                                                                                                                                                                              
-      -   ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)/Users/*USERNAME*/Library/LaunchAgents                                          
+      -   /Users/*USERNAME*/Library/LaunchAgents                                          
                                                                                                                                                                              
   Before disabling a service it must be ensured that its functionality is not required by other                                                                              
                                                                                                                                                                              
   software components or services.                                                                                                                                           
-  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -----------
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Set Hardened TCP/IP Kernel Parameters
@@ -539,7 +473,7 @@ Set Hardened TCP/IP Kernel Parameters
       -   net.inet.tcp.strict\_rfc1948 = 1                           
                                                                      
   The system must be restarted before these changes become active.   
-  ------------------------------------------------------------------ -----------
+
   ------------------------------------------------------------------------------
 
 Enable Network Time Synchronization via NTP
@@ -550,10 +484,10 @@ Enable Network Time Synchronization via NTP
                                                                                                                    
   -   Configure the desired NTP server in /private/etc/ntp.conf through a corresponding server entry.              
                                                                                                                    
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Restart the NTP daemon.   
+  -   Restart the NTP daemon.   
                                                                                                                    
    `launchctl load -w /System/Library/LaunchDaemons/org.ntp.ntpd.plist`                                          
-  ---------------------------------------------------------------------------------------------------------------- -----------
+
   ----------------------------------------------------------------------------------------------------------------------------
 
 Disable Bluetooth
@@ -562,8 +496,7 @@ Disable Bluetooth
   -------------------------------------------------------------------------
   -   Disbale Bluetooth in *System Preferences* → *Bluetooth.*   Optional
                                                                  
-                                                                 
-  -------------------------------------------------------------- ----------
+
   -------------------------------------------------------------------------
 
 Disable Location Services
@@ -598,8 +531,6 @@ Enable Firewall
                                                                                                                                                                                                                    
   -   Check *Enable stealth mode.*                                                                                                                                                                                 
                                                                                                                                                                                                                    
-                                                                                                                                                                                                                   
-  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -----------
   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Disable Wake-on-LAN
@@ -612,15 +543,13 @@ Disable Wake-on-LAN
                                                     
   -   Uncheck *Wake for network access.*            
                                                     
-                                                    
-  ------------------------------------------------- -----------
   -------------------------------------------------------------
 
-Limit IPv6 to Local Subnet/Disable IPv6[^3]
+Limit IPv6 to Local Subnet/Disable IPv6[^3] - Optional
 -------------------------------------------
 
   -------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   Go to *System Preferences* → *Network.*                                                                                                  Optional
+  -   Go to *System Preferences* → *Network.*                                                                                                  
                                                                                                                                                
   -   For all relevant interfaces click *Advanced….*                                                                                           
                                                                                                                                                
@@ -632,18 +561,17 @@ Limit IPv6 to Local Subnet/Disable IPv6[^3]
                                                                                                                                                
   -   To disable IPv6 on a specific network device: *networksetup -setv6off Wi-Fi*                                                             
                                                                                                                                                
-                                                                                                                                               
-  -------------------------------------------------------------------------------------------------------------------------------------------- ----------
+
   -------------------------------------------------------------------------------------------------------------------------------------------------------
 
-1.  Logging & Monitoring
-    ====================
+Logging & Monitoring
+====================
 
-2.  Enable BSM Audit
-    ----------------
+Enable BSM Audit - Optional
+----------------
 
   -------------------------------------------------------------------------------------------------------------------------------------------------------------
-  -   Edit /etc/security/audit\_control and include the following lines:                                                                             Optional
+  -   Edit /etc/security/audit\_control and include the following lines:                                                                             
                                                                                                                                                      
   > dir:/var/audit                                                                                                                                   
   >                                                                                                                                                  
@@ -667,12 +595,12 @@ Limit IPv6 to Local Subnet/Disable IPv6[^3]
   >                                                                                                                                                  
   > member-clear-sflags-mask:has\_authenticated                                                                                                      
                                                                                                                                                      
-  -   ![](https://github.com/Traxes/Hardening/blob/master/media/image4.png)Start a new audit trail using the adjusted configuration:   
+  -   Start a new audit trail using the adjusted configuration:   
                                                                                                                                                      
-  ![](https://github.com/Traxes/Hardening/blob/master/media/image3.png)  `audit -n`                                                  
+   `audit -n`                                                  
                                                                                                                                                      
   As only new processes will be audited, the system must be restarted.                                                                               
-  -------------------------------------------------------------------------------------------------------------------------------------------------- ----------
+
   -------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Apendix: List of Services
