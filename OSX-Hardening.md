@@ -44,7 +44,7 @@ Through Screensaver](#disable-unauthorized-administrative-access-for-sessions-lo
 
 [Set Strict Home Directory Permissions](#set-strict-home-directory-permissions)
 
-[Enable Secure Erase of Deleted Files in Trash](#_Toc363064718)
+[Enable Secure Erase of Deleted Files in Trash](#Enable-Secure-Erase-of-Deleted-Files-in-Trash)
 
 [Implement Hard Disk Encryption](#implement-hard-disk-encryption)
 
