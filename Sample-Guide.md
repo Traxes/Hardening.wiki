@@ -60,7 +60,7 @@ Disable access with locked screen.
 
 ---
 
-[3]: Zitat von Einstein… etc
+#3 Zitat von Einstein… etc
 
 # System Security
 
