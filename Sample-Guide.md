@@ -7,6 +7,8 @@
 
 [//]: # (TOC to be automatically generated. Requirement: Multi level as sketched above)
 
+Beispieltext mit Referenz auf [Referenz nummer](#3)
+
 # Introduction
 
 As no official hardening guide for Apple’s OS X Mountain Lion is
@@ -57,7 +59,8 @@ Disable access with locked screen.
 ```                           
 
 ---
-Beispieltext mit Referenz auf [Referenz nummer](#3)
+
+[3]: Zitat von Einstein… etc
 
 # System Security
 
@@ -95,7 +98,7 @@ Example for table:
 | com.apple.blued.plist                         | Bluetooth|
 | com.apple.RemoteUI.plist                      | Remote Control|
 
-[3]: Zitat von Einstein… etc
+
 
 1. In combination with the previous line, this option does not have any effect, yet we recommended it in case timestamp\_timeout will be changed.
 2. This setting only enables automatic updates for the system and system software. Updates for 3rd party software must be installed manually/in another way.
