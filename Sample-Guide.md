@@ -103,3 +103,9 @@ Example for in-line html:
     recommend to gather operational and security requirements for future
     deployments:\
     http://blog.ipspace.net/2013/05/the-dangers-of-ignoring-ipv6.html
+
+
+
+Beispieltext mit Referenz auf [Referenz nummer][3]
+
+[3]: Zitat von Einstein… etc
