@@ -106,6 +106,6 @@ Example for in-line html:
 
 
 
-Beispieltext mit Referenz auf [Referenz nummer](3)
+Beispieltext mit Referenz auf [Referenz nummer](#3)
 
 [3]: Zitat von Einstein… etc
